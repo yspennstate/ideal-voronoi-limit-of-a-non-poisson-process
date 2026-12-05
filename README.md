@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24854657
+
 D'Achille and Khezeli (arXiv:2606.30517, Question 7.2) asked whether low-intensity limits of the Voronoi tessellations
 of point processes other than the Poisson process can give a non-trivial random ideal Voronoi diagram different from
 the ideal Poisson-Voronoi tessellation. The paper shows that they can, in the hyperbolic plane. Take the corners of a
