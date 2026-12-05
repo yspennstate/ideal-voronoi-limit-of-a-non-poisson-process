@@ -1,0 +1,1182 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+
+\begin{document}
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Vor}{\operatorname{Vor}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\Nplus}{\mathcal N^+}
+
+\title[Non-Poisson ideal Voronoi limits]{A family of non-Poisson point processes whose low-intensity Voronoi limit
+is not the ideal Poisson--Voronoi tessellation}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+
+\subjclass[2020]{60G55, 60D05, 51M10, 52C20}
+\keywords{ideal Voronoi diagram, ideal Poisson--Voronoi tessellation, hyperbolic plane, low-intensity limit, square
+tiling, Pythagorean triples}
+
+\begin{abstract}
+D'Achille and Khezeli asked whether low-intensity limits of the Voronoi tessellations of point processes other than the
+Poisson process can give a non-trivial random ideal Voronoi diagram different from the ideal Poisson--Voronoi
+tessellation. We show that they can, in the hyperbolic plane. For each small intensity $\lambda$ we take the corners of
+a regular tiling by squares, $q$ squares at each corner, move the tiling by a uniformly random isometry, and keep each
+corner independently with probability close to a fixed $p\in(0,1]$. As $\lambda\to0$ the Voronoi tessellations
+converge in distribution. The limit is the ideal Voronoi diagram of a randomly moved and thinned
+copy of the primitive Pythagorean triples, seen as null vectors. With positive probability four of its cells share a
+point. For the ideal Poisson--Voronoi tessellation this has probability zero. Small random displacements put the input
+in general position and keep the same limit.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X(\lambda)$ be a Poisson process of intensity $\lambda$ on the hyperbolic plane $\HH^2$. As $\lambda\to0$ its
+points leave every bounded set, but its Voronoi tessellation converges in distribution. Budzinski, Curien and
+Petri~\cite{BCP25} conjectured this, and D'Achille, Curien, Enriquez, Lyons and \"Unel~\cite{DCE26} proved it, both as
+cited in~\cite[Section~1]{DK26}. The limit is the ideal Poisson--Voronoi tessellation (IPVT). Its cells are indexed by a
+Poisson process of points at infinity, each with a real delay. D'Achille and Khezeli~\cite{DK26} gave necessary and
+sufficient conditions for the low-intensity limits of Poisson--Voronoi tessellations on proper pointed measured metric
+spaces to converge to a unique IPVT~\cite[Theorem~1.2]{DK26}. At the end of their paper they ask the
+following question~\cite[Section~7, Question~7.2]{DK26}.
+
+\begin{quote}
+\textbf{Question 7.2} (Other Point Processes of Nuclei). Is it possible to build a non-trivial random ideal Voronoi
+diagram via low-intensity limits (in some sense) of Voronoi tessellations of other point processes different from the
+IPVT? A natural candidate to consider in dimension 2 is the $\alpha$-hyperbolic ensemble considered in [BGZL22] in the
+limit $\alpha\downarrow0$.
+\end{quote}
+
+\noindent Here [BGZL22] is the paper of Bufetov, Garc\'{\i}a-Zelada and Lin~\cite{BGZL}, as cited in~\cite{DK26}
+and~\cite{Shm26}. We answer the existence question in the affirmative with a lattice-based example; whether it is
+the kind of example the question intends is a matter of interpretation. Our limit diagram is built on a randomly
+moved and independently thinned copy of an arithmetic set, the primitive Pythagorean vectors. Each vector is kept
+with a probability $p\in(0,1]$. For $p=1$ the only randomness of the limit is a global rigid motion; for $0<p<1$ it
+is random even when the motion is fixed. The natural candidate named in the question, the $\alpha$-hyperbolic ensemble, gives
+the IPVT again, as we showed in~\cite[Corollary~1.2]{Shm26}. Whether a limit different from the IPVT can arise from generic inputs that
+are not built on a lattice is not settled here.
+
+We write points of $\HH^2$ as vectors $X=(X_0,X_1,X_2)$ in the hyperboloid model, with the Lorentz form $[X,Y]=X_0Y_0-X_1Y_1-X_2Y_2$ and the distance $d$ given by $\cosh d(X,Y)=[X,Y]$; Section~\ref{sec:prelim} recalls the model. A
+\emph{future null vector} is a nonzero $w\in\R^3$ with $[w,w]=0$ and $w_0>0$. A \emph{primitive Pythagorean vector} is a
+future null vector with integer coordinates and no common divisor; we write $\cV$ for the set of them. Examples are
+$(1,\pm1,0)$, $(1,0,\pm1)$ and $(5,3,4)$. For a set $W$ of future null vectors, its \emph{ideal Voronoi diagram}
+$\Vor(W)$ is the collection of the cells
+\[
+C_w=\{X\in\HH^2:[X,w]\le[X,w']\text{ for all }w'\in W\},\qquad w\in W.
+\]
+The function $X\mapsto\log[X,w]$ is a Busemann function plus the constant $\log w_0$ (Lemma~\ref{lem:busemann}), so
+$\Vor(W)$ is an ideal Voronoi diagram in the sense of~\cite[Definition~2.3]{DK26}. The ordinary Voronoi diagram
+$\Vor(\Phi)$ of a locally finite set $\Phi\subset\HH^2$ is the collection of the cells $\{X:d(X,x)\le d(X,y)\text{ for
+all }y\in\Phi\}$, $x\in\Phi$. As in~\cite[Section~2.2]{DK26}, we regard both as point processes of closed subsets of
+$\HH^2$, with the Fell topology.
+
+Fix $p\in(0,1]$. In Section~\ref{sec:process} we define, for every $\lambda\in(0,p/\pi]$, a point process $\Phi_\lambda$
+on $\HH^2$. It is built from the regular tiling of $\HH^2$ by squares with $q=q(\lambda)$ squares at each corner, where
+$q$ is even and $q\to\infty$ as $\lambda\to0$. The corners of the tiling are moved by a uniformly random isometry, and
+each corner is kept independently with a probability $p_\lambda$ that tends to $p$.
+
+\begin{theorem}\label{thm:main}
+Fix $p\in(0,1]$ and let $\Phi_\lambda$, $0<\lambda\le p/\pi$, be the point processes of
+Definition~\ref{def:process}. Let $W=\phi^{-1}S$, where $S\subset\cV$ keeps each primitive Pythagorean vector
+independently with probability $p$, and $\phi$ is an independent random isometry, both as in
+Construction~\ref{con:coupling}.
+\begin{enumerate}
+\item $\Phi_\lambda$ is a simple point process of intensity $\lambda$ whose law is invariant under all isometries of
+$\HH^2$. Any two of its points are at distance at least $2a_{q(\lambda)}$, where
+$2a_{q(\lambda)}=2\log(1/\lambda)+\log(8p^2/\pi^4)+o(1)$ as $\lambda\to0$. In particular $\Phi_\lambda$ is not a
+Poisson process.
+\item As $\lambda\to0$, $\Vor(\Phi_\lambda)$ converges in distribution to $\Vor(W)$, as point processes of closed
+subsets of $\HH^2$ with the Fell topology. Jointly, the shifted nuclei of $\Phi_\lambda$ in the sense
+of~\cite[Section~3.1]{DK26} converge in distribution to the point process of the functions
+$\log[\cdot,w]+\log(4p/\pi)$, $w\in W$.
+\item Almost surely, $\Vor(W)$ has infinitely many cells, only finitely many of them meet any bounded set, every cell
+has nonempty interior and is the closure of its interior, and distinct cells have disjoint interiors. The law of
+$\Vor(W)$ is invariant under all isometries of $\HH^2$.
+\item Let $Q_\infty=\{X\in\HH^2:|X_1|+|X_2|<X_0\}$, an ideal square of area $2\pi$. With probability at least
+$p^4\area(\bar B(o,1)\cap Q_\infty)/(2\pi)=0.4995\ldots\,p^4$, some point of the closed ball $\bar B(o,1)$ of radius $1$
+about $o=(1,0,0)$ lies in four distinct cells of $\Vor(W)$. Moreover, the points of $\HH^2$ that lie in four distinct
+cells of $\Vor(W)$ contain a point process $\Psi$ with $\E\,\#(\Psi\cap B)=p^4\area(B)/(2\pi)$ for every Borel set $B$.
+For the IPVT, almost surely no point lies in four cells. So the law of $\Vor(W)$ is not the law of the IPVT.
+\end{enumerate}
+\end{theorem}
+
+Thus, if a fine square tiling is placed at random and its corners are kept at random, the Voronoi cells of
+the corners converge to an ideal Voronoi diagram in which four cells can meet at a single point. In the ideal
+Poisson--Voronoi tessellation this never happens, so the two limits are different. The case $0<p<1$ is the main one:
+then the limit is random even when the placement is fixed (Remark~\ref{rem:nontrivial}).
+
+The second theorem removes the coincidences of the tiling from the input. Let $\tilde\Phi_\lambda$ be obtained from
+$\Phi_\lambda$ by moving each point independently to a uniform random point of the closed ball of radius $1/q(\lambda)$
+about it (Section~\ref{sec:gp}).
+
+\begin{theorem}\label{thm:gp}
+For $0<\lambda\le p/\pi$, $\tilde\Phi_\lambda$ is a simple point process of intensity $\lambda$ whose law is invariant
+under all isometries, and any two of its points are at distance at least $2a_{q(\lambda)}-2/q(\lambda)>0$. Almost
+surely no point of $\HH^2$ is at the same distance from four points of $\tilde\Phi_\lambda$; so no point lies in four
+cells of $\Vor(\tilde\Phi_\lambda)$. As $\lambda\to0$, $\Vor(\tilde\Phi_\lambda)$ and the shifted nuclei of
+$\tilde\Phi_\lambda$ converge jointly in distribution to the same limits as in Theorem~\ref{thm:main}(2).
+\end{theorem}
+
+So the inputs can be taken in general position for every $\lambda$, and four cells still meet in the limit.
+
+\emph{The idea of the proof.} Fix the tiling so that one square has its centre at $o$. As $q$ grows, this square grows
+to an ideal square, and its corners run off to infinity. Divide every corner by the hyperbolic cosine of its distance
+from the centre of its square. Any two of the resulting vectors have Lorentz form at least $1$, and this one inequality
+controls everything. As $q\to\infty$ the rescaled corners converge to null vectors, and the limits are
+exactly the primitive Pythagorean vectors. This is because the four side reflections of the ideal square are integer
+matrices, and they move every primitive Pythagorean vector down to one of the four corners $(1,\pm1,0)$, $(1,0,\pm1)$.
+The inequality shows that, in any bounded part of $\HH^2$, only finitely many rescaled corners matter, and that they are
+matched one to one with their limits. Comparing finitely many functions then gives convergence of the cells. At the
+centre $o$ of the ideal square the four corners $(1,\pm1,0)$, $(1,0,\pm1)$ are the nearest sites and are tied, so four
+cells meet there. In the IPVT four Poisson points never tie at one point, by a short Fubini argument.
+
+\emph{Relation to our earlier paper.} In~\cite{Shm26} we proved that the limit is the IPVT whenever the $k$-point
+correlation functions $\rho_k$ of the input are at most $C^k\lambda^k$ and $\rho_k/\lambda^k$ tends to one uniformly on
+configurations in $B(o,t+b)$ whose points are at mutual distance at least $2t-L$, for every $k$, $b$ and
+$L$~\cite[Theorem~1.1]{Shm26}. Here $t=\log(1/\lambda)+O(1)$. So, among families satisfying the bound $\rho_k\le C^k\lambda^k$, a different limit needs
+correlations that do not fade at distance $2\log(1/\lambda)+O(1)$; Poisson-like correlations give the IPVT again. Our
+construction has correlations of this kind, although it violates the bound, so~\cite{Shm26} says nothing about it. Every point of $\Phi_\lambda$ comes from a corner of the tiling, which has $q$ neighbouring corners at
+distance exactly $2a_q=2\log(1/\lambda)+O(1)$ and no corner closer. After the displacement of Theorem~\ref{thm:gp} the
+two-point correlation function exists. It vanishes below distance $2a_q-2/q$, and it is at least of order $\lambda$, not
+$\lambda^2$, on part of a thin shell around $2a_q$. Hence both conditions of~\cite[Theorem~1.1]{Shm26} fail at the scale
+$2\log(1/\lambda)$ (Proposition~\ref{prop:corr}). The tiling is moved by the Haar measure of the full isometry group restricted to a fundamental domain of the
+reflection group $\Gamma_q$ of the tiling. The thinning keeps every corner with the same probability, independently. The
+displacement commutes with isometries. So the law is invariant under every isometry, while the distance $2a_q$ between
+neighbours, which is what matters at the scale $2\log(1/\lambda)$, is not averaged away. This answers the existence
+question that~\cite[Section~1]{Shm26} left open. It also shows that the informal remark of~\cite[Section~5]{Shm26}, that
+the natural ways of producing long-range dependence lose either the dependence or the intensity at the scale
+$2\log(1/\lambda)$, does not apply to inputs built on a lattice. The process $\Phi_\lambda$ keeps both the intensity
+$\lambda$ and the hard core at distance $2a_q$, whereas a Mat\'ern hard-core process of type II with exclusion distance
+$2a_q$ has intensity at most $1/F(2a_q)$~\cite[Section~5]{Shm26}, where $F(r)=2\pi(\cosh r-1)$ is the area of a disc of
+radius $r$. Since $2a_q=2\log(1/\lambda)+O(1)$, this bound is of order $\lambda^2$.
+
+\emph{What is new.} The IPVT and the question are due to~\cite{BCP25,DCE26,DK26}. The framework of shifted
+nuclei and ideal Voronoi diagrams was developed in~\cite{DCE26,FMW23,DK26}; the first two as cited
+in~\cite[Sections~1 and~2.3]{DK26}. The regular square tilings of $\HH^2$, their reflection groups and the descent of primitive
+Pythagorean triples by integer reflections are classical. Future null vectors correspond to horocycles, and
+tessellations of cusped hyperbolic surfaces decorated by horocycles at their cusps are studied by
+Lutz~\cite{Lut23}. The correlation criterion and the answer for the
+$\alpha$-hyperbolic ensemble are in~\cite{Shm26}. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:gp} are new.
+
+Section~\ref{sec:prelim} recalls the hyperboloid model, ideal Voronoi diagrams, the Fell topology and the IPVT, and
+proves that four cells of the IPVT never share a point. Section~\ref{sec:tiling} studies the square tilings.
+Section~\ref{sec:process} defines $\Phi_\lambda$ and proves Theorem~\ref{thm:main}(1). Section~\ref{sec:corners} proves
+that the rescaled corners converge to the primitive Pythagorean vectors. Section~\ref{sec:convergence} proves
+Theorem~\ref{thm:main}(2) and~(3), and Section~\ref{sec:four} proves Theorem~\ref{thm:main}(4).
+Section~\ref{sec:gp} proves Theorem~\ref{thm:gp}, and Section~\ref{sec:corr} discusses correlations. The symbols are
+listed in Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The hyperboloid model}
+For $X,Y\in\R^3$ let $[X,Y]=X_0Y_0-X_1Y_1-X_2Y_2$. We write $\bar X=(X_1,X_2)$ for the spatial part, so that
+$[X,Y]=X_0Y_0-\bar X\cdot\bar Y$. The hyperbolic plane is $\HH^2=\{X:[X,X]=1,\ X_0>0\}$, with the distance $d$ given
+by $\cosh d(X,Y)=[X,Y]$ and curvature $-1$. Its origin is $o=(1,0,0)$. We write $B(X,r)$ for the open ball and
+$\bar B(X,r)$ for the closed ball of radius $r$ about $X$, and $B_r=\bar B(o,r)$. The hyperbolic area is $\area$, and
+\[
+F(r)=\area(\bar B(o,r))=2\pi(\cosh r-1).
+\]
+Let $G$ be the group of linear maps of $\R^3$ that preserve the form and map $\HH^2$ to itself. It is the full isometry
+group of $\HH^2$, including the orientation-reversing isometries, and $[gX,gY]=[X,Y]$ for $g\in G$. Let $K$ be the
+stabilizer of $o$ in $G$. It acts on $\{0\}\times\R^2$ as the orthogonal group $O(2)$.
+
+The \emph{Klein coordinates} of $X\in\HH^2$ are $\hat X=\bar X/X_0$, a point of the open unit disc. Geodesics of $\HH^2$
+are the intersections of $\HH^2$ with planes through $0$, so in Klein coordinates they are straight chords. For any
+$w\in\R^3$,
+\begin{equation}\label{eq:affine}
+[X,w]/X_0=w_0-\hat X\cdot\bar w
+\end{equation}
+is an affine function of $\hat X$.
+
+A \emph{future null vector} is a vector $w\neq0$ with $[w,w]=0$ and $w_0>0$; we write $\Nplus$ for their set. Then
+$w=w_0(1,e)$ with $e=\bar w/w_0$ a unit vector, the \emph{direction} of $w$. For $w,w'\in\Nplus$ with directions $e,e'$,
+\begin{equation}\label{eq:nullform}
+[w,w']=w_0w'_0(1-e\cdot e')=\tfrac12w_0w'_0|e-e'|^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:bounds}
+Let $w\in\R^3$ with $w_0>0$ and $[w,w]\ge0$, and let $X\in B_r$. Then $w_0e^{-r}\le[X,w]\le w_0e^r$.
+\end{lemma}
+
+\begin{proof}
+Write $X=(\cosh\varrho,\sinh\varrho\,\omega)$ with $0\le\varrho\le r$ and $|\omega|=1$. Since $[w,w]\ge0$ we have
+$|\bar w|\le w_0$. So $[X,w]=w_0\cosh\varrho-\sinh\varrho\,\omega\cdot\bar w$ lies between $w_0(\cosh\varrho-\sinh\varrho)=w_0e^{-\varrho}$ and
+$w_0e^\varrho$.
+\end{proof}
+
+For a unit vector $e$ and $X\in\HH^2$, the \emph{Busemann function} of $e$, normalized at $o$, is
+$\beta_e(X)=\lim_{r\to\infty}(d(X,Y_r)-r)$, where $Y_r=(\cosh r,\sinh r\,e)$ runs along the geodesic ray from $o$ in
+direction $e$.
+
+\begin{lemma}\label{lem:busemann}
+For $w=w_0(1,e)\in\Nplus$ and $X\in\HH^2$, $\log[X,w]=\log w_0+\beta_e(X)$. In particular $X\mapsto\log[X,w]$ is
+$1$-Lipschitz and takes the value $\log w_0$ at $o$.
+\end{lemma}
+
+\begin{proof}
+We have $\cosh d(X,Y_r)=X_0\cosh r-\sinh r\,\bar X\cdot e=\tfrac12e^r(X_0-\bar X\cdot e)+\tfrac12e^{-r}(X_0+\bar X\cdot
+e)$. Since $X_0>|\bar X|$, the first term tends to infinity. As $\operatorname{arccosh}y=\log(2y)+o(1)$ for $y\to\infty$, we
+get $d(X,Y_r)-r\to\log(X_0-\bar X\cdot e)=\log([X,w]/w_0)$. Each function $d(\cdot,Y_r)-r$ is $1$-Lipschitz, and so
+is the limit.
+\end{proof}
+
+So $\Vor(W)$, for $W\subset\Nplus$, is the Voronoi diagram of the family of horofunctions $\log w_0+\beta_e$ in the
+sense of~\cite[Definition~2.3]{DK26}: each $w$ gives the point at infinity in direction $e$, with delay $\log w_0$.
+
+\subsection{Point processes of closed sets}
+Let $\cF$ be the space of nonempty closed subsets of $\HH^2$ with the Fell topology. As
+in~\cite[Section~2.2]{DK26}, a Voronoi diagram is regarded as the point measure $\sum_i\delta_{C_i}$ on $\cF$ over its
+nonempty cells $C_i$, and point measures on $\cF$ carry the vague topology. For the Fell topology and point
+processes of closed sets we refer to~\cite[Section~3.6]{SW08}, as cited in~\cite[Section~2.2]{DK26}. We use two facts. First, $\cF$ is locally compact, second
+countable and Hausdorff. Second, for closed sets $C_n,C\in\cF$, $C_n\to C$ if and only if
+\begin{enumerate}
+\item[(U)] whenever $x_{n_k}\in C_{n_k}$ for a subsequence and $x_{n_k}\to x$, then $x\in C$; and
+\item[(L)] every $x\in C$ is the limit of a sequence $x_n\in C_n$, defined for all large $n$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:compactF}
+Every compact subset of $\cF$ is contained in $\{C\in\cF:C\cap B_r\ne\emptyset\}$ for some $r$.
+\end{lemma}
+
+\begin{proof}
+For an open set $U\subset\HH^2$, the set $\{C:C\cap U\ne\emptyset\}$ is open in the Fell topology. The sets
+$\{C:C\cap B(o,r)\ne\emptyset\}$, $r=1,2,\dots$, increase and cover $\cF$, since every $C\in\cF$ is nonempty. A
+compact set is covered by one of them.
+\end{proof}
+
+\begin{lemma}\label{lem:vague}
+Let $\Xi_n$ and $\Xi$ be point measures on $\cF$. Suppose that for every $r>0$ there are a finite set $J$, sets
+$C_j\in\cF$ and, for all large $n$, sets $C^n_j\in\cF$ ($j\in J$) such that: $C^n_j\to C_j$ for each $j\in J$;
+$\Xi=\sum_{j\in J}\delta_{C_j}+\Xi''$, where no atom of $\Xi''$ meets $B_r$; and, for all large $n$,
+$\Xi_n=\sum_{j\in J}\delta_{C^n_j}+\Xi_n''$, where no atom of $\Xi_n''$ meets $B_r$. Then $\Xi_n\to\Xi$ vaguely.
+\end{lemma}
+
+\begin{proof}
+Let $g$ be continuous on $\cF$ with compact support. By Lemma~\ref{lem:compactF} its support lies in
+$\{C:C\cap B_r\ne\emptyset\}$ for some $r$. Take $J$ for this $r$. Then $\int g\,d\Xi_n=\sum_{j\in J}g(C^n_j)$ for large
+$n$, and this tends to $\sum_{j\in J}g(C_j)=\int g\,d\Xi$.
+\end{proof}
+
+\subsection{Shifted nuclei}
+We recall the space of~\cite[Section~3.1]{DK26}. Let $\Lip^1$ be the set of $1$-Lipschitz functions on $\HH^2$, with
+uniform convergence on compact sets, and $\Lip^1_0$ the subset of those vanishing at $o$. A function $f\in\Lip^1$ is
+identified with the pair $(f-f(o),f(o))$, and $f(o)$ is its \emph{delay}. Let $\bS=\Lip^1_0\times[-\infty,\infty)$, and
+let $\cM$ be the space of Radon measures on $\bS$ with the vague topology. For $s\in\R$, $x\in\HH^2$ and a locally finite
+set $\Phi\subset\HH^2$ let $\iota_s(x)=d(x,\cdot)-s$ and $\iota_s\Phi=\sum_{x\in\Phi}\delta_{\iota_s(x)}$. The shift
+is~\cite[(3.1)]{DK26}
+\[
+t(\lambda)=\inf\{r:\lambda F(r)\ge1\},\qquad\text{so that}\qquad\cosh t(\lambda)=1+\frac1{2\pi\lambda},\qquad
+t(\lambda)=\log\frac1{\pi\lambda}+o(1).
+\]
+The \emph{shifted nuclei} of $\Phi$ at intensity $\lambda$ are $\iota_{t(\lambda)}\Phi\in\cM$. For $W\subset\Nplus$
+with only finitely many $w$ below each bound on $w_0$, and a constant $\ell\in\R$, we write
+$\sum_{w\in W}\delta_{\log[\cdot,w]+\ell}$ for the corresponding point measure on $\bS$; by Lemma~\ref{lem:busemann}
+its atoms have delays $\log w_0+\ell$.
+
+\subsection{The IPVT}
+Let $X(\lambda)$ be a Poisson process of intensity $\lambda$ on $\HH^2$. We use the description of its limit given by
+D'Achille and Khezeli. The volume function satisfies $F(r+r_0)/F(r)\to e^{r_0}$, so it is log-regularly varying with
+index $1$, and $\HH^2$ satisfies the conditions of~\cite[Theorem~1.2]{DK26}; this is~\cite[Example~3.13]{DK26}
+with $d=2$. By that theorem, the shifted nuclei $\iota_{t(\lambda)}X(\lambda)$ converge to a point
+process whose points have independent directions at infinity with a common law $\nu_0$, and whose delays form an
+independent Poisson process on $\R$ with intensity proportional to $e^s\,ds$. The law $\nu_0$ is the limit of the
+normalized area on $B_r$, seen at infinity. That measure is invariant under the rotations about $o$, so $\nu_0$ is the
+normalized length $(2\pi)^{-1}d\theta$ on the circle at infinity. Let $\mu$ be the image of the measure
+$(2\pi)^{-1}d\theta\otimes e^s\,ds$ on $[0,2\pi)\times\R$ under $(\theta,s)\mapsto\beta_{e(\theta)}+s$, where
+$e(\theta)=(\cos\theta,\sin\theta)$. By the marking theorem, the limit is a Poisson process $\Pi$ on $\bS$ with intensity
+$\kappa_0\mu$ for some constant $\kappa_0>0$. (Since $t(\lambda)$ is the shift~\cite[(3.1)]{DK26}, one has
+$\kappa_0=1$ by~\cite[Lemma~3.12(ii) and (3.9)]{DK26}; we do not need this.) Since $\HH^2$ is a CAT(0) Riemannian manifold and $\mu$ has no atoms, $\Vor(\Pi)$ is
+almost surely nondegenerate and $\Vor(X(\lambda))\to\Vor(\Pi)$ in distribution~\cite[Lemma~5.3 and
+Corollary~5.4]{DK26}. So the IPVT of $\HH^2$ is $\Vor(\Pi)$, the Voronoi diagram of the functions that are the points
+of $\Pi$~\cite[Proposition~1.1]{DK26}; see also~\cite{DCE26}, as cited in~\cite{DK26}, and~\cite[Section~2,
+(F2)]{Shm26}. By Lemma~\ref{lem:busemann}, the point $(\theta,s)$ gives the function $\log[\cdot,e^s(1,e(\theta))]$.
+
+\begin{lemma}\label{lem:ipvt4}
+Almost surely there is no point of $\HH^2$ at which four distinct functions of $\Pi$ take the same value. In
+particular, almost surely no point of $\HH^2$ lies in four cells of distinct points of $\Pi$.
+\end{lemma}
+
+\begin{proof}
+Fix $b\in\R$. The points of $\Pi$ with delay at most $b$ are finitely many: their number $N_b$ is Poisson with mean
+$\kappa_0\int_{-\infty}^be^s\,ds=\kappa_0e^b$, and given $N_b=n$ they are $n$ independent points $(\theta_i,s_i)$ with law
+$(2\pi)^{-1}d\theta\otimes e^{s-b}\mathbf 1_{s\le b}\,ds$. It suffices to show that four independent such points
+$(\theta_i,s_i)$, $i=1,\dots,4$, have functions with a common value at some point with probability zero. Then a union
+over $b\in\mathbb N$ and over the finitely many quadruples gives the lemma.
+
+Put $w_i=e^{s_i}(1,e(\theta_i))$. Almost surely the $\theta_i$ are distinct. Three distinct points of a circle are
+not collinear, so $w_1,w_2,w_3$ are linearly independent. Hence the linear forms $[\cdot,w_1-w_2]$ and $[\cdot,w_1-w_3]$
+are linearly independent, and their common zero set is a line through $0$. It meets $\HH^2$ in at most one point
+$X^*$, which depends only on the first three points. If $X^*$ exists, the fourth function equals the common value at
+$X^*$ only if $e^{s_4}[X^*,(1,e(\theta_4))]=[X^*,w_1]$. For each $\theta_4$ this determines $s_4$. Since $s_4$ has a
+density and is independent of the other variables, Fubini's theorem shows that this has probability zero. A point in
+four cells is a point where the four functions are equal to their common minimum. The argument uses only that $\Pi$ is
+a Poisson process with intensity a constant multiple of $\mu$; the value of $\kappa_0$ plays no role.
+\end{proof}
+
+\section{Square tilings}\label{sec:tiling}
+
+Throughout this section $q\ge6$ is an even integer. Put
+\[
+c_q=\cot(\pi/q),\qquad R_q=\operatorname{arccosh}c_q,\qquad s_q=\tanh R_q,\qquad
+\cosh a_q=\frac{\cos(\pi/4)}{\sin(\pi/q)} .
+\]
+Since $\pi/q\le\pi/6$, we have $c_q>1$ and $\cosh a_q\ge\sqrt2$, so $R_q>0$, $s_q\in(0,1)$ and $a_q>0$ are well defined.
+As $q$ grows, $c_q$ and $s_q$ increase, $s_q\to1$ and $c_q\sim q/\pi$. Let
+\[
+Q_q=\{X\in\HH^2:|\hat X_1|+|\hat X_2|\le s_q\},
+\]
+with corners $P_1,\dots,P_4$ at the Klein points $(s_q,0)$, $(-s_q,0)$, $(0,s_q)$, $(0,-s_q)$. In the hyperboloid model
+$P_1=c_q(1,s_q,0)=(\cosh R_q,\sinh R_q,0)$, and similarly for the others; so $d(o,P_j)=R_q$.
+
+\begin{lemma}\label{lem:square}
+$Q_q$ is a geodesic square with centre $o$, all four angles equal to $2\pi/q$ and all sides of length $2a_q$. Moreover
+$\cosh2a_q=c_q^2$ and $\area(Q_q)=A_q:=2\pi-8\pi/q$. The lines $\hat X_1=\pm\hat X_2$ cut $Q_q$ into four convex
+quadrilaterals, the \emph{kites} of $Q_q$. The kite at $P_1$ has vertices $P_1$, the midpoints $M,M'$ of the two sides at
+$P_1$, and $o$; its angles are $2\pi/q$ at $P_1$ and $\pi/2$ at $M$, $o$ and $M'$; and $d(P_1,M)=d(P_1,M')=a_q$.
+\end{lemma}
+
+\begin{proof}
+The maps $X\mapsto(X_0,X_2,X_1)$ and $X\mapsto(X_0,-X_1,X_2)$ are isometries in $G$, and they generate a group of order
+$8$ that preserves $Q_q$ and permutes its corners transitively. Let $M$ be the Klein point $(s_q/2,s_q/2)$. It lies on
+the side $P_1P_3$, and the first map fixes it and maps this side to itself. So $M$ is the midpoint of the side, and the
+side is perpendicular at $M$ to the fixed geodesic $\hat X_1=\hat X_2$ of this reflection. The geodesic triangle $oMP_1$
+thus has a right angle at $M$. Its angle at $o$ is $\pi/4$, the angle between the lines $\hat X_2=0$ and $\hat X_1=\hat X_2$, because at $o$
+the Klein coordinates distort no angles. Its hypotenuse is $R_q$. The relations of a hyperbolic right
+triangle with angles $A,B$ and hypotenuse $h$ are $\cosh h=\cot A\cot B$ and $\cos A=\cosh(a)\sin B$, where $a$ is the
+leg opposite to $A$. With $A=\pi/4$ the first relation gives $\cot B=c_q=\cot(\pi/q)$, so the angle at $P_1$ is
+$\pi/q$. The second gives $\cosh d(M,P_1)=\cos(\pi/4)/\sin(\pi/q)=\cosh a_q$. By the reflection
+$X\mapsto(X_0,X_1,-X_2)$, which fixes $P_1$ and exchanges its two sides, the angle of $Q_q$ at $P_1$ is $2\pi/q$, and
+the side has length $2a_q$. Then $\cosh2a_q=2\cosh^2a_q-1=1/\sin^2(\pi/q)-1=c_q^2$. By the Gauss--Bonnet formula,
+$\area(Q_q)=2\pi-4\cdot2\pi/q$.
+
+The kite at $P_1$ is $\{|\hat X_2|\le\hat X_1,\ \hat X_1+|\hat X_2|\le s_q\}$. In Klein coordinates it is the
+Euclidean quadrilateral with vertices $(s_q,0)$, $(s_q/2,\pm s_q/2)$ and $(0,0)$, which is convex, and it is
+hyperbolically convex because geodesics are chords. Its angle at $P_1$ is the angle of $Q_q$, its angles at $M,M'$ are
+right angles by the above, and its angle at $o$ is the angle $\pi/2$ between the lines $\hat X_1=\pm\hat X_2$.
+\end{proof}
+
+We use the following classical fact: the theorem of Poincar\'e on polygons whose angles are of the form $\pi/m$ with an
+integer $m\ge2$, here with $m=q/2\ge3$; see~\cite[\S9.8]{Bea83}.
+
+\begin{lemma}\label{lem:tiling}
+Let $\Gamma_q$ be the subgroup of $G$ generated by the reflections in the four side lines of $Q_q$. Then the
+\emph{tiles} $\gamma Q_q$, $\gamma\in\Gamma_q$, are pairwise distinct, cover $\HH^2$, have pairwise disjoint
+interiors, and only finitely many of them meet any compact set. Each corner of a tile is a corner of exactly $q$ tiles,
+whose angles at that corner fill the full angle around it, consecutive ones sharing a side.
+\end{lemma}
+
+Let $\cP_q$ be the set of corners of tiles. Since every tile is $\gamma Q_q$, $\cP_q=\{\gamma P_j:\gamma\in\Gamma_q,\ 1\le
+j\le4\}$. We put
+\[
+\cV_q=c_q^{-1}\cP_q,\qquad b^{(q)}_1=(1,s_q,0),\ b^{(q)}_2=(1,-s_q,0),\ b^{(q)}_3=(1,0,s_q),\ b^{(q)}_4=(1,0,-s_q),
+\]
+so that $b^{(q)}_j=c_q^{-1}P_j\in\cV_q$. We call the elements of $\cV_q$ \emph{rescaled corners}. For $P=c_qv$ with
+$v\in\cV_q$ and $X\in\HH^2$,
+\begin{equation}\label{eq:score}
+\cosh d(X,P)=c_q[X,v].
+\end{equation}
+
+\begin{lemma}\label{lem:sep}
+Two distinct corners $P,P'\in\cP_q$ satisfy $d(P,P')\ge2a_q$, with equality for the two ends of a side. Equivalently,
+\begin{equation}\label{eq:one}
+[v,v']\ge1\qquad\text{for distinct }v,v'\in\cV_q .
+\end{equation}
+Every $v\in\cV_q$ satisfies $[v,v]=c_q^{-2}$, $v_0\ge1$ and $|\bar v|\le v_0$.
+\end{lemma}
+
+\begin{proof}
+For a tile $T=\gamma Q_q$ and a corner $P=\gamma P_j$ of it, let $D(T,P)$ be the image under $\gamma$ of the kite of
+$Q_q$ at $P_j$. Two such kites with $(T,P)\ne(T',P')$ have disjoint interiors: if $T\ne T'$ because the tiles have
+disjoint interiors, and if $T=T'$ by Lemma~\ref{lem:square}.
+
+We claim that $B(P,a_q)\subset\bigcup_{T\ni P}D(T,P)$, the union over the $q$ tiles with corner $P$. Let $X\in
+B(P,a_q)$, $X\ne P$. By Lemma~\ref{lem:tiling} the geodesic ray from $P$ through $X$ starts into the angle at $P$ of one of
+these tiles, say $T$. Let $\Sigma$ be this closed angle, the intersection of the two closed half-planes bounded by the side
+lines of $T$ through $P$ and containing $T$. Let $M,M'$ be the midpoints of these sides, and $O$ the centre of $T$. The
+kite $D(T,P)$ is convex, so it is the intersection of the closed half-planes bounded by its four side lines and
+containing it. Two of them give $\Sigma$. The line through $M$ and $O$ is perpendicular at $M$ to the line $PM$, so $M$
+is its point nearest to $P$, and its distance from $P$ is $d(P,M)=a_q$. So the open ball $B(P,a_q)$ lies in the open
+half-plane bounded by this line that contains $P$. The same holds for the line through $M'$ and $O$. Hence $X\in\Sigma$
+lies in $D(T,P)$, which proves the claim.
+
+Now let $P\ne P'$. The open set $B(P,a_q)\cap B(P',a_q)$ is contained in the union of the finitely many sets $D\cap D'$
+with $D=D(T,P)$ and $D'=D(T',P')$. Each of them is closed. It has empty interior, since an open subset of $D\cap D'$
+would lie in the interiors of both. A finite union of closed sets with empty interior has empty interior. So
+$B(P,a_q)\cap B(P',a_q)=\emptyset$ and $d(P,P')\ge2a_q$. The two ends of a side are at distance $2a_q$.
+
+By~\eqref{eq:score}, $d(P,P')\ge2a_q$ means $c_q^2[v,v']\ge\cosh2a_q=c_q^2$, which is~\eqref{eq:one}. Next,
+$[v,v]=c_q^{-2}[P,P]=c_q^{-2}$, so $|\bar v|^2=v_0^2-c_q^{-2}\le v_0^2$. Finally, $b^{(q)}_j$ has first coordinate
+$1$. If $v\in\cV_q$ is not one of them, then~\eqref{eq:one} with $v'=b^{(q)}_j$ for $j=1,\dots,4$ gives
+$v_0\mp s_qv_1\ge1$ and $v_0\mp s_qv_2\ge1$, so $v_0\ge1$.
+\end{proof}
+
+\subsection{The side reflections as matrices}
+For $s\in(0,1]$ and $\sigma,\tau\in\{1,-1\}$ let $N=(s,\sigma,\tau)$, so that $[N,N]=s^2-2<0$, and let
+\begin{equation}\label{eq:refl}
+\rho^{(s)}_{\sigma,\tau}(z)=z-\frac{[z,N]}{[N,N]}\,2N=z-\frac{2(\sigma z_1+\tau z_2-sz_0)}{2-s^2}\,(s,\sigma,\tau).
+\end{equation}
+This linear map preserves the form, fixes the plane $N^\perp=\{z:[z,N]=0\}$ pointwise and maps $N$ to $-N$; it is its
+own inverse. The plane $N^\perp$ contains points of $\HH^2$, which are fixed, so $\rho^{(s)}_{\sigma,\tau}$ maps $\HH^2$ to
+itself. It is therefore the reflection in the geodesic $N^\perp\cap\HH^2=\{\sigma\hat X_1+\tau\hat X_2=s\}$. For $s=s_q$
+these four geodesics are the side lines of $Q_q$, so the four maps $\rho^{(s_q)}_{\sigma,\tau}$ generate $\Gamma_q$. We
+write $\rho_{\sigma,\tau}=\rho^{(1)}_{\sigma,\tau}$, that is,
+\[
+\rho_{\sigma,\tau}(z)=z-2(\sigma z_1+\tau z_2-z_0)(1,\sigma,\tau),
+\]
+and $b_1=(1,1,0)$, $b_2=(1,-1,0)$, $b_3=(1,0,1)$, $b_4=(1,0,-1)$. As $q\to\infty$, $\rho^{(s_q)}_{\sigma,\tau}\to
+\rho_{\sigma,\tau}$ as matrices and $b^{(q)}_j\to b_j$.
+
+\begin{lemma}\label{lem:pyth}
+$\cV$ is the set of vectors $\rho_{\omega_1}\cdots\rho_{\omega_n}b_j$ with $n\ge0$, letters $\omega_i\in\{1,-1\}^2$ and
+$1\le j\le4$.
+\end{lemma}
+
+\begin{proof}
+Each $\rho_{\sigma,\tau}$ is an integer matrix and its own inverse, so it preserves $\Z^3$ and primitivity. It preserves
+the form and maps $\HH^2$ to itself, so it maps the open cone $\{[z,z]>0,\ z_0>0\}$ to itself, and hence also $\Nplus$,
+which is the boundary of this cone without $0$. So it maps $\cV$ to itself. Since $b_j\in\cV$, every vector of the
+stated form lies in $\cV$.
+
+Conversely, let $v\in\cV$. If $v_1v_2=0$, then $v_0^2$ is the square of the other coordinate, and primitivity forces $v$ to
+be some $b_j$. If $v_1v_2\ne0$, choose $\sigma,\tau$ with $\sigma v_1+\tau v_2=|v_1|+|v_2|$. Since
+$(|v_1|+|v_2|)^2=v_0^2+2|v_1v_2|>v_0^2$, we have $\sigma v_1+\tau v_2>v_0$, and $\rho_{\sigma,\tau}v\in\cV$ has first
+coordinate $v_0-2(\sigma v_1+\tau v_2-v_0)<v_0$. The first coordinate is a positive integer, so after finitely many such
+steps we reach some $b_j$. Applying the same reflections in reverse order writes $v$ in the stated form.
+\end{proof}
+
+For distinct $v,v'\in\cV$, $[v,v']$ is an integer, and it is positive by~\eqref{eq:nullform}, since distinct primitive
+vectors have distinct directions. Hence
+\begin{equation}\label{eq:oneinf}
+[v,v']\ge1\qquad\text{for distinct }v,v'\in\cV,
+\end{equation}
+which is the limit form of~\eqref{eq:one}. Also $v_0\ge2$ for every $v\in\cV$ other than $b_1,\dots,b_4$, since $v_0=1$
+forces $|\bar v|=1$.
+
+\section{The point processes}\label{sec:process}
+
+For even $q\ge6$ let
+\[
+\nu_q=\frac4{qA_q}=\frac2{\pi(q-4)} .
+\]
+This will be the intensity of the corners of the randomly placed tiling. Note that $\nu_6=1/\pi$ and $\nu_q$ decreases
+to $0$.
+
+\begin{lemma}\label{lem:schedule}
+Fix $p\in(0,1]$. For $0<\lambda\le p/\pi$ let $q(\lambda)$ be the largest even $q\ge6$ with $p\nu_q\ge\lambda$, and
+$p_\lambda=\lambda/\nu_{q(\lambda)}$. Then $p(q-4)/(q-2)<p_\lambda\le p$ with $q=q(\lambda)$. As $\lambda\to0$,
+$q(\lambda)\to\infty$ and $p_\lambda\to p$.
+\end{lemma}
+
+\begin{proof}
+The set of such $q$ contains $6$ and is finite, since $\nu_q\to0$. With $q=q(\lambda)$ we have $p\nu_q\ge\lambda>p\nu_{q+2}$,
+so $p\ge p_\lambda>p\nu_{q+2}/\nu_q=p(q-4)/(q-2)$. For each fixed $q'$, $p\nu_{q'}\ge\lambda$ once $\lambda$ is small, so
+$q(\lambda)\ge q'$.
+\end{proof}
+
+\subsection{Haar measure}
+For $Z\in\HH^2$ let $\mathsf B_Z\in G$ be the boost
+\[
+\mathsf B_Z=\begin{pmatrix}Z_0&\bar Z^{\top}\\ \bar Z&I+\bar Z\bar Z^{\top}/(1+Z_0)\end{pmatrix},
+\]
+which maps $o$ to $Z$ and depends continuously on $Z$. Every $\psi\in G$ is uniquely $\psi=\mathsf B_Zk$ with
+$Z=\psi o$ and $k=\mathsf B_Z^{-1}\psi\in K$. Let $m_G$ be the image of $\area\otimes m_K$ under $(Z,k)\mapsto\mathsf
+B_Zk$, where $m_K$ is the Haar probability measure of the compact group $K$.
+
+\begin{lemma}\label{lem:haar}
+$m_G$ is invariant under left and right translations and under $\psi\mapsto\psi^{-1}$, and $\int f(\psi o)\,dm_G(\psi)=\int
+f\,d\area$ for every nonnegative Borel function $f$.
+\end{lemma}
+
+\begin{proof}
+The last statement holds by construction. For $h\in G$, $h\mathsf B_Zk=\mathsf B_{hZ}k_hk$ with
+$k_h=\mathsf B_{hZ}^{-1}h\mathsf B_Z\in K$. So left translation by $h$ acts as $(Z,k)\mapsto(hZ,k_hk)$, which
+preserves $\area\otimes m_K$ because $\area$ is invariant and, for fixed $Z$, $k\mapsto k_hk$ preserves $m_K$. So
+$m_G$ is a left Haar measure. The modular function of the Lie group $G$ is $h\mapsto|\det\operatorname{Ad}(h)|$. Here
+$\operatorname{Ad}(h)$ preserves the Killing form of the Lie algebra of $G$, which is nondegenerate because this Lie
+algebra $\mathfrak{so}(2,1)$ is semisimple. So $\det\operatorname{Ad}(h)=\pm1$, $G$ is unimodular, and its left Haar
+measure is also right invariant and invariant under inversion.
+\end{proof}
+
+\subsection{Definition of the processes}
+
+\begin{definition}\label{def:process}
+Fix $p\in(0,1]$ and $\lambda\in(0,p/\pi]$, and let $q=q(\lambda)$ and $p_\lambda$ be as in Lemma~\ref{lem:schedule}. Let
+$Z$ be a point of $Q_q$ chosen with law $\area|_{Q_q}/A_q$, let $k\in K$ have law $m_K$, and let
+$(\varepsilon_P)_{P\in\cP_q}$ be independent Bernoulli variables with $\Pp(\varepsilon_P=1)=p_\lambda$, all independent.
+Put $\phi=\mathsf B_Zk$ and
+\[
+\Phi_\lambda=\{\phi^{-1}P:\ P\in\cP_q,\ \varepsilon_P=1\}.
+\]
+\end{definition}
+
+Thus $\phi^{-1}=k^{-1}\mathsf B_Z^{-1}$ moves the random point $Z$ of the base square to $o$ and then turns the plane
+about $o$ by the random element $k^{-1}$ of $K$.
+
+\begin{lemma}\label{lem:process}
+Theorem~\ref{thm:main}(1) holds.
+\end{lemma}
+
+\begin{proof}
+Write $q=q(\lambda)$ and $G_Q=\{\psi\in G:\psi o\in Q_q\}$. By Lemma~\ref{lem:haar}, $\phi$ has law $m_G|_{G_Q}/A_q$.
+
+\emph{Invariance.} Let $h\in G$ and $\psi=\phi h^{-1}$. Then $h\Phi_\lambda=\{\psi^{-1}P:\varepsilon_P=1\}$, and by
+right invariance $\psi$ has law $m_G|_{G_Qh^{-1}}/A_q$. The sets $\gamma G_Q$, $\gamma\in\Gamma_q$, cover $G$, since the
+tiles cover $\HH^2$. Two of them meet only in $\{\psi:\psi o\in\partial(\gamma Q_q)\text{ for some }\gamma\}$, which is
+$m_G$-null because the boundaries of tiles have zero area. So for almost every $\psi$ there is a unique $\gamma(\psi)\in
+\Gamma_q$ with $\gamma(\psi)\psi\in G_Q$. Put $T(\psi)=\gamma(\psi)\psi$. Then
+\[
+h\Phi_\lambda=\{T(\psi)^{-1}\gamma(\psi)P:\varepsilon_P=1\}=\{T(\psi)^{-1}P'':\varepsilon_{\gamma(\psi)^{-1}P''}=1\}.
+\]
+Given $\psi$, the variables $\varepsilon_{\gamma(\psi)^{-1}P''}$, $P''\in\cP_q$, are again independent Bernoulli with
+parameter $p_\lambda$, because $\gamma(\psi)$ permutes $\cP_q$. So $h\Phi_\lambda$ has the law of $\Phi_\lambda$ as soon as
+$T(\psi)$ has the law of $\phi$. For a Borel set $E\subset G_Q$, $T(\psi)\in E$ and $\gamma(\psi)=\gamma$ holds, up to a
+null set, exactly when $\psi\in\gamma^{-1}E$. Hence
+\[
+\Pp(T(\psi)\in E)=\frac1{A_q}\sum_{\gamma}m_G(\gamma^{-1}E\cap G_Qh^{-1})=\frac1{A_q}\sum_\gamma m_G(E\cap\gamma G_Qh^{-1})
+=\frac{m_G(E)}{A_q},
+\]
+by left invariance and because the sets $\gamma G_Qh^{-1}$ cover $G$ and overlap in null sets.
+
+\emph{Intensity.} The map $(\gamma,j)\mapsto(\gamma Q_q,\gamma P_j)$ is a bijection from $\Gamma_q\times\{1,\dots,4\}$ to
+the pairs (tile, corner of the tile), and each corner belongs to exactly $q$ tiles (Lemma~\ref{lem:tiling}). So for a
+Borel set $B\subset\HH^2$,
+\[
+\E\,\#(\Phi_\lambda\cap B)=p_\lambda\sum_{P\in\cP_q}\Pp(\phi^{-1}P\in B)
+=\frac{p_\lambda}{qA_q}\sum_{j=1}^4\sum_{\gamma\in\Gamma_q}\int_{G_Q}\mathbf 1_B(\psi^{-1}\gamma P_j)\,dm_G(\psi).
+\]
+Substituting $\psi=\gamma\psi'$ turns the inner integral into the integral of $\mathbf 1_B(\psi'^{-1}P_j)$ over
+$\gamma^{-1}G_Q$. These sets cover $G$ with null overlaps, so the sum over $\gamma$ equals $\int_G\mathbf
+1_B(\psi^{-1}P_j)\,dm_G=\int_G\mathbf 1_B(\psi P_j)\,dm_G$. Writing $P_j=\mathsf B_{P_j}o$ and using right invariance,
+this is $\int_G\mathbf 1_B(\psi o)\,dm_G=\area(B)$. Hence $\E\,\#(\Phi_\lambda\cap B)=4p_\lambda\area(B)/(qA_q)=
+p_\lambda\nu_q\area(B)=\lambda\area(B)$.
+
+\emph{Separation.} Distinct corners are distinct points, so $\Phi_\lambda$ is simple, and by Lemma~\ref{lem:sep} its
+points are at mutual distance at least $2a_q$. Since $\cosh2a_q=c_q^2$, $2a_q=\log(2c_q^2)+o(1)$. With $c_q=q/\pi+O(1/q)$
+and $1/\lambda=\pi(q-4)/(2p_\lambda)$, $p_\lambda\to p$, we get
+\[
+2a_q-2\log(1/\lambda)=\log\frac{2q^2}{\pi^2}-\log\frac{\pi^2q^2}{4p^2}+o(1)=\log\frac{8p^2}{\pi^4}+o(1).
+\]
+A Poisson process of positive intensity has, with positive probability, two points at distance less than $a_q$; so
+$\Phi_\lambda$ is not a Poisson process.
+\end{proof}
+
+\section{The rescaled corners converge to the Pythagorean vectors}\label{sec:corners}
+
+Enumerate the pairs $(\omega,j)$, where $\omega=(\omega_1,\dots,\omega_n)$ is a finite word, possibly empty, in the four
+letters $\{1,-1\}^2$ and $1\le j\le4$, as $i=1,2,3,\dots$. For the pair with index $i$ put
+\[
+v_q(i)=\rho^{(s_q)}_{\omega_1}\cdots\rho^{(s_q)}_{\omega_n}b^{(q)}_j\in\cV_q,\qquad
+v_\infty(i)=\rho_{\omega_1}\cdots\rho_{\omega_n}b_j\in\cV .
+\]
+By Lemma~\ref{lem:tiling} and Lemma~\ref{lem:pyth}, every element of $\cV_q$ and of $\cV$ has this form. For $v\in\cV_q$
+let $i_q(v)$ be the least $i$ with $v_q(i)=v$, and for $v\in\cV$ let $i_\infty(v)$ be the least $i$ with
+$v_\infty(i)=v$. For each fixed $i$, $v_q(i)\to v_\infty(i)$ as $q\to\infty$, since the matrices converge. For $v\in\cV$
+put
+\[
+\kappa_q(v)=v_q(i_\infty(v))\in\cV_q .
+\]
+So $\kappa_q(v)\to v$. For $M>0$ let $\cV_{\le M}=\{v\in\cV:v_0\le M\}$ and $\cV_{q,\le M}=\{v\in\cV_q:v_0\le M\}$; these
+sets are finite.
+
+\begin{lemma}\label{lem:dirichlet}
+For every $u\in\Nplus$ there is $w\in\cV$ with $[u,w]<1$.
+\end{lemma}
+
+\begin{proof}
+Let $e$ be the direction of $u$. If $e=(-1,0)$, take $w=b_2$; then $[u,w]=0$. Otherwise $e=f(h)$ for a unique real $h$,
+where $f(h)=((1-h^2)/(1+h^2),2h/(1+h^2))$. For a rational $h=m/n$ in lowest terms with $n\ge1$, the vector
+$(n^2+m^2,n^2-m^2,2mn)$ is a future null integer vector with direction $f(m/n)$. Dividing it by the greatest common
+divisor of its coordinates gives $w\in\cV$ with $w_0\le n^2+m^2$. If $h$ is rational, $w$ has direction $e$ and
+$[u,w]=0$. If $h$ is irrational, by Dirichlet's approximation theorem there are infinitely many $m/n$ with
+$|h-m/n|<1/n^2$. Since $|f'(h)|=2/(1+h^2)\le2$, we get $|e-f(m/n)|\le2/n^2$, and $w_0\le n^2(1+(|h|+1)^2)$ because $|m/n|\le|h|+1$.
+By~\eqref{eq:nullform}, $[u,w]\le\tfrac12u_0n^2(1+(|h|+1)^2)\cdot4/n^4$, which is less than $1$ for large $n$.
+\end{proof}
+
+\begin{proposition}\label{prop:bijection}
+Let $M>1$ not be an integer. There is $q_0$ such that for all even $q\ge q_0$:
+\begin{enumerate}
+\item $i_q(\kappa_q(v))=i_\infty(v)$ for every $v\in\cV_{\le M}$;
+\item $\kappa_q$ is a bijection from $\cV_{\le M}$ onto $\cV_{q,\le M}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $v\in\cV_{\le M}$. For each of the finitely many $i<i_\infty(v)$, $v_\infty(i)\ne v$. Since $v_q(i)\to
+v_\infty(i)$ and $\kappa_q(v)\to v$, we have $v_q(i)\ne\kappa_q(v)$ for large $q$.
+
+(2) For $v\in\cV_{\le M}$, the first coordinate of $\kappa_q(v)$ tends to the integer $v_0<M$, so it is at most $M$ for
+large $q$. For distinct $v,v'\in\cV_{\le M}$ the limits differ, so $\kappa_q(v)\ne\kappa_q(v')$ for large $q$. Since
+$\cV_{\le M}$ is finite, $\kappa_q$ maps $\cV_{\le M}$ injectively into $\cV_{q,\le M}$ for large $q$.
+
+Suppose that it is not onto for infinitely many $q$. Then there are even $q_n\to\infty$ and $u_n\in\cV_{q_n,\le M}$
+outside $\kappa_{q_n}(\cV_{\le M})$. By Lemma~\ref{lem:sep}, $1\le u_{n,0}\le M$ and $|\bar u_n|\le u_{n,0}$, so after passing
+to a subsequence $u_n\to u$ with $u_0\ge1$ and $[u,u]=\lim c_{q_n}^{-2}=0$. Thus $u\in\Nplus$. By
+Lemma~\ref{lem:dirichlet} there is $w\in\cV$ with $[u,w]<1$. Then $[u_n,\kappa_{q_n}(w)]\to[u,w]<1$, so
+by~\eqref{eq:one} $u_n=\kappa_{q_n}(w)$ for large $n$. Hence $u=w$, and $w_0=u_0\le M$, so $w\in\cV_{\le M}$. This
+contradicts the choice of $u_n$.
+\end{proof}
+
+\section{Convergence of the diagrams}\label{sec:convergence}
+
+Recall $Q_\infty=\{X\in\HH^2:|\hat X_1|+|\hat X_2|<1\}$, the open ideal square with ideal corners $b_1,\dots,b_4$. Since
+$s_q$ increases to $1$, the squares $Q_q$ increase with union $Q_\infty$, and $\area(Q_\infty)=\lim A_q=2\pi$.
+
+\subsection{Cells of the limit}
+For a nonempty set $S\subset\cV$ and $v\in S$ let
+\[
+C_v=\{X:[X,v]\le[X,w]\ \forall w\in S\},\qquad C^\circ_v=\{X:[X,v]<[X,w]\ \forall w\in S\setminus\{v\}\}.
+\]
+
+\begin{lemma}\label{lem:limitcells}
+Let $S\subset\cV$ be nonempty.
+\begin{enumerate}
+\item For every $r$ only finitely many $C_v$ meet $B_r$, and the cells cover $\HH^2$.
+\item Let $v\in S$ have direction $e$, and let $\varrho>0$ with $e^{2\varrho}>1+2v_0^2$. Then
+$X_\varrho=(\cosh\varrho,\sinh\varrho\,e)\in C^\circ_v$. The set $C^\circ_v$ is open.
+\item If $X\in C_v$ and $Y\in C^\circ_v$, every point of the geodesic segment from $X$ to $Y$ other than $X$ lies in
+$C^\circ_v$. So $C_v$ is the closure of $C^\circ_v$ and has nonempty interior.
+\item For $v\ne w$ in $S$, the interiors of $C_v$ and $C_w$ are disjoint. In particular $C_v\ne C_w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Fix $v_1\in S$. On $B_r$, Lemma~\ref{lem:bounds} gives $[X,w]\ge w_0e^{-r}>v_{1,0}e^r\ge[X,v_1]$ whenever
+$w_0>v_{1,0}e^{2r}$. So only the finitely many $w\in S$ with $w_0\le v_{1,0}e^{2r}$ can have cells meeting $B_r$, and
+at each $X\in B_r$ the minimum of $[X,w]$ over $S$ is attained.
+
+(2) We have $[X_\varrho,v]=v_0(\cosh\varrho-\sinh\varrho)=v_0e^{-\varrho}$. For $w\in S\setminus\{v\}$ with
+direction $f$, by~\eqref{eq:nullform} and~\eqref{eq:oneinf},
+\[
+[X_\varrho,w]=w_0e^{-\varrho}+w_0(1-e\cdot f)\sinh\varrho\ge\frac{[v,w]}{v_0}\sinh\varrho\ge\frac{\sinh\varrho}{v_0}.
+\]
+And $\sinh\varrho/v_0>v_0e^{-\varrho}$ is equivalent to $e^{2\varrho}>1+2v_0^2$. Openness: let $X\in C^\circ_v$ and
+choose $r$ with $X$ in the interior of $B_r$. As in (1), every $w$ with $w_0>v_0e^{2r}$ satisfies $[\cdot,w]>[\cdot,v]$
+on $B_r$, and the finitely many other strict inequalities persist near $X$ by continuity.
+
+(3) For $w\in S\setminus\{v\}$ let $D_w(Z)=([Z,w]-[Z,v])/Z_0$. By~\eqref{eq:affine}, $D_w$ is an affine function of the
+Klein coordinates $\hat Z$, and the geodesic segment is the Klein segment $\hat Z=(1-\vartheta)\hat X+\vartheta\hat Y$, $0\le\vartheta\le1$. So
+$D_w(Z)=(1-\vartheta)D_w(X)+\vartheta D_w(Y)>0$ for $0<\vartheta\le1$, as $D_w(X)\ge0$ and $D_w(Y)>0$. Letting $\vartheta\to0$ shows that $X$ is in the
+closure of $C^\circ_v$; and $C^\circ_v$ is open and nonempty by (2).
+
+(4) The function $D_w$ of (3) is $w_0-v_0-\hat Z\cdot(\bar w-\bar v)$. It is not constant, since $\bar w=\bar v$ would
+give $w_0=|\bar w|=|\bar v|=v_0$ and $w=v$. So $\{D_w=0\}$ is a line in Klein coordinates. The open set
+$\operatorname{int}C_v\cap\operatorname{int}C_w$ lies in it, so it is empty.
+\end{proof}
+
+\subsection{A deterministic convergence criterion}
+
+\begin{proposition}\label{prop:deterministic}
+Let $q_n\to\infty$ be even, let $S_n\subset\cV_{q_n}$, and let $S_\infty\subset\cV$ be nonempty. For $u\in S_n$ let
+$\sigma^n_u:\HH^2\to(0,\infty)$ be continuous. Assume:
+\begin{enumerate}
+\item[(H1)] $e^{-1}[X,u]\le\sigma^n_u(X)\le e[X,u]$ for all $n$, $u\in S_n$ and $X\in\HH^2$;
+\item[(H2)] for every $v\in\cV$, $\kappa_{q_n}(v)\in S_n$ if and only if $v\in S_\infty$, for all large $n$;
+\item[(H3)] for every $v\in S_\infty$, $\sigma^n_{\kappa_{q_n}(v)}\to[\cdot,v]$ uniformly on compact sets.
+\end{enumerate}
+Let $C^n_u=\{X:\sigma^n_u(X)\le\sigma^n_{u'}(X)\ \forall u'\in S_n\}$, and let $\Xi_n$ be the point measure on $\cF$ of
+the nonempty $C^n_u$, $u\in S_n$. Let $C_v$ ($v\in S_\infty$) be as in Lemma~\ref{lem:limitcells} with $S=S_\infty$,
+and $\Xi=\sum_{v\in S_\infty}\delta_{C_v}$. Then $C^n_{\kappa_{q_n}(v)}\to C_v$ in the Fell topology for every $v\in
+S_\infty$, and $\Xi_n\to\Xi$ vaguely.
+\end{proposition}
+
+\begin{proof}
+Write $v^{n}=\kappa_{q_n}(v)$. Let $v^*\in S_\infty$ have the least first coordinate.
+
+\emph{Step 1: a common finite list.} Fix $r>0$ and a finite set $A\subset S_\infty$. Choose a non-integer
+$M>\max\bigl(e^2(v^*_0+1)e^{2r},\ \max_{v\in A}v_0\bigr)$, and put $J=S_\infty\cap\cV_{\le M}$. For all large $n$:
+Proposition~\ref{prop:bijection} holds for $M$ and $q_n$; (H2) holds for the finitely many $v\in\cV_{\le M}$; and
+$v^{*n}_0\le v^*_0+1$. Then:
+\begin{enumerate}
+\item[(a)] the elements of $S_n$ with first coordinate at most $M$ are exactly the $v^n$, $v\in J$;
+\item[(b)] every $u\in S_n$ with $u_0>M$ satisfies $\sigma^n_u>\sigma^n_{v^{*n}}$ on $B_r$, so $C^n_u\cap
+B_r=\emptyset$;
+\item[(c)] every $w\in S_\infty$ with $w_0>M$ satisfies $[\cdot,w]>[\cdot,v^*]$ on $B_r$, so $C_w\cap B_r=\emptyset$.
+\end{enumerate}
+Indeed, (a) follows from Proposition~\ref{prop:bijection}(2) and (H2). For (b), by (H1) and Lemma~\ref{lem:bounds}, on
+$B_r$ we have $\sigma^n_u\ge e^{-1}u_0e^{-r}>e(v^*_0+1)e^r\ge\sigma^n_{v^{*n}}$. Part (c) is similar.
+
+\emph{Step 2: the upper condition (U).} Let $v\in S_\infty$, and let $x_k\in C^{n_k}_{v^{n_k}}$ with $x_k\to X$. Take
+$r>d(o,X)+1$ and $A=\{v\}$ in Step 1. For $w\in J\setminus\{v\}$ we have
+$\sigma^{n_k}_{v^{n_k}}(x_k)\le\sigma^{n_k}_{w^{n_k}}(x_k)$ for large $k$. By (H3), uniform convergence on $B_r$ and
+continuity, $[X,v]\le[X,w]$. In particular $[X,v]\le[X,v^*]$, as $v^*\in J$. For $w\in S_\infty$ with $w_0>M$, (c)
+gives $[X,w]>[X,v^*]\ge[X,v]$. So $X\in C_v$.
+
+\emph{Step 3: the lower condition (L).} Let $v\in S_\infty$ and $X\in C_v$. Take $Y\in C^\circ_v$ by
+Lemma~\ref{lem:limitcells}(2), and let $Z_\vartheta$, $0\le\vartheta\le1$, be the geodesic segment from $X$ to $Y$, with $\hat Z_\vartheta=(1-\vartheta)\hat X+\vartheta\hat Y$. Take $r$
+with the segment inside $B_r$, and $A=\{v\}$ in Step 1. Fix $\vartheta\in(0,1]$. By Lemma~\ref{lem:limitcells}(3),
+$Z_\vartheta\in C^\circ_v$, so $\varepsilon=\min_{w\in J\setminus\{v\}}([Z_\vartheta,w]-[Z_\vartheta,v])>0$ (with $\varepsilon=1$ if
+$J=\{v\}$). By (H3), for large $n$ we have $\sigma^n_{v^n}(Z_\vartheta)<\sigma^n_{w^n}(Z_\vartheta)$ for all $w\in J\setminus\{v\}$. In
+particular $\sigma^n_{v^n}(Z_\vartheta)\le\sigma^n_{v^{*n}}(Z_\vartheta)$. By (b), every $u'\in S_n$ with $u'_0>M$ satisfies
+$\sigma^n_{u'}(Z_\vartheta)>\sigma^n_{v^{*n}}(Z_\vartheta)$, and by (a) these are all the other elements of $S_n$. So $Z_\vartheta\in C^n_{v^n}$ for all $n\ge n(\vartheta)$. Choose $\vartheta_k\downarrow0$ with
+$n(\vartheta_k)$ increasing, and put $x_n=Z_{\vartheta_k}$ for $n(\vartheta_k)\le n<n(\vartheta_{k+1})$. Then $x_n\in C^n_{v^n}$ and $x_n\to X$.
+
+By (U) and (L), $C^n_{v^n}\to C_v$. In particular $C^n_{v^n}\neq\emptyset$ for large $n$, since $C_v\ne\emptyset$.
+
+\emph{Step 4: vague convergence.} Fix $r$, take $A=\emptyset$ in Step 1, and use the finite set $J$. By (b), (c) and (a),
+for large $n$ the atoms of $\Xi_n$ that meet $B_r$ are among the nonempty sets $C^n_{v^n}$, $v\in J$, and the atoms of
+$\Xi$ that meet $B_r$ are among the $C_v$, $v\in J$. Lemma~\ref{lem:vague} gives $\Xi_n\to\Xi$.
+\end{proof}
+
+\subsection{The coupling and the proof of Theorem~\ref{thm:main}(2) and~(3)}
+
+\begin{construction}\label{con:coupling}
+Fix $p\in(0,1]$ and a sequence $\lambda_n\to0$ in $(0,p/\pi]$. Put $q_n=q(\lambda_n)$ and $p_n=p_{\lambda_n}$. On one
+probability space take independent random elements: points $Z^{(1)},Z^{(2)},\dots$ of $Q_\infty$, independent with law
+$\area|_{Q_\infty}/(2\pi)$; an element $k$ of $K$ with law $m_K$; and variables $\eta_1,\eta_2,\dots$, independent and
+uniform on $[0,1]$. Let $Z_n$ be the first $Z^{(j)}$ that lies in $Q_{q_n}$, and $\phi_n=\mathsf B_{Z_n}k$. Let
+\[
+S_n=\{v\in\cV_{q_n}:\eta_{i_{q_n}(v)}\le p_n\},\qquad \Phi_n=\phi_n^{-1}(c_{q_n}S_n).
+\]
+In the limit let $\phi=\mathsf B_{Z^{(1)}}k$, $S=\{v\in\cV:\eta_{i_\infty(v)}\le p\}$ and $W=\phi^{-1}S$.
+\end{construction}
+
+The point $Z_n$ has law $\area|_{Q_{q_n}}/A_{q_n}$. Distinct elements of $\cV_{q_n}$ have distinct least indices, so
+their marks are independent, and each $v\in\cV_{q_n}$ lies in $S_n$ independently with probability $p_n$. Hence $\Phi_n$
+has the law of $\Phi_{\lambda_n}$ in Definition~\ref{def:process}. In the same way $S$ keeps each element of $\cV$
+independently with probability $p$, and $\phi$ is independent of $S$. Since $\cV$ is infinite and $p>0$, $S$ is
+infinite almost surely.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2) and (3)]
+We work with Construction~\ref{con:coupling} and prove almost sure convergence. Since the sequence $\lambda_n$ is
+arbitrary, this gives convergence in distribution as $\lambda\to0$.
+
+\emph{Almost sure properties.} Almost surely $Z^{(1)}\in Q_\infty$ and $\eta_i\ne p$ for all $i$. As $Z^{(1)}$ lies in the
+open square $Q_\infty=\bigcup_qQ_q$, it lies in $Q_{q_n}$ for all large $n$; then $Z_n=Z^{(1)}$ and $\phi_n=\phi$. Next,
+let $v\in\cV$. By Proposition~\ref{prop:bijection}(1), applied with any non-integer $M>v_0$, we have
+$i_{q_n}(\kappa_{q_n}(v))=i_\infty(v)$ for large $n$. So $\kappa_{q_n}(v)\in S_n$ if and only if
+$\eta_{i_\infty(v)}\le p_n$. Since $p_n\to p$ and $\eta_{i_\infty(v)}\ne p$, for large $n$ this holds if and only if
+$\eta_{i_\infty(v)}<p$, that is, $v\in S$. This is (H2).
+
+\emph{The diagrams.} By~\eqref{eq:score}, the ordinary Voronoi cell of the point $c_{q_n}u$ in $c_{q_n}S_n$ is
+$\{X:[X,u]\le[X,u']\ \forall u'\in S_n\}$. So Proposition~\ref{prop:deterministic} applies with $\sigma^n_u=[\cdot,u]$:
+(H1) holds trivially, and (H3) holds because $\kappa_{q_n}(v)\to v$. Hence $\Vor(c_{q_n}S_n)\to\Vor(S)$ vaguely. Each
+$g\in G$ acts on $\cF$ as a homeomorphism, and $g$ maps the cell of $v$ in $\Vor(S)$ to
+$\{Y:[Y,gv]\le[Y,gw]\ \forall w\in S\}$. Since $\phi_n=\phi$ for large $n$, $\Vor(\Phi_n)=\phi^{-1}\Vor(c_{q_n}S_n)\to
+\phi^{-1}\Vor(S)=\Vor(W)$.
+
+\emph{The shifted nuclei.} Write $t_n=t(\lambda_n)$, $c_n=c_{q_n}$ and $\ell_p=\log(4p/\pi)$. Since
+$1/(\pi\lambda_n)=(q_n-4)/(2p_n)$ and $c_n\sim q_n/\pi$, we have $\log(2c_n)-t_n\to\ell_p$. For $y\ge1$,
+\[
+0\le\log(2y)-\operatorname{arccosh}y\le-\log\Bigl(1-\frac1{2y^2}\Bigr)\le\frac1{y^2},
+\]
+since $\sqrt{y^2-1}\ge y-1/y$. Let $v\in S$ and $u=\kappa_{q_n}(v)$. The atom of $\iota_{t_n}\Phi_n$ at the point
+$\phi^{-1}c_nu$ is the function
+\[
+d(\cdot,\phi^{-1}c_nu)-t_n=\operatorname{arccosh}(c_n[\phi\,\cdot,u])-t_n
+=\log[\phi\,\cdot,u]+\bigl(\log(2c_n)-t_n\bigr)-\epsilon_n,
+\]
+where $0\le\epsilon_n\le(c_n[\phi\,\cdot,u])^{-2}$. On a compact set, $[\phi\,\cdot,u]$ is bounded below by
+Lemma~\ref{lem:bounds} and Lemma~\ref{lem:sep}, so $\epsilon_n\to0$ uniformly there. Also $[\phi\,\cdot,u]\to[\phi\,\cdot,v]=
+[\cdot,\phi^{-1}v]$ uniformly on compact sets. So this atom converges in $\Lip^1$, and hence in $\bS$, to
+$\log[\cdot,\phi^{-1}v]+\ell_p$.
+
+Let $g$ be a continuous function on $\bS$ with compact support; its support lies in $\Lip^1_0\times[-\infty,b]$ for
+some $b$. Let $r_0=d(o,\phi o)$. An atom of $\iota_{t_n}\Phi_n$ with delay at most $b$ comes from some $u\in S_n$ with
+$c_n[\phi o,u]\le\cosh(t_n+b)$. By Lemma~\ref{lem:bounds}, $u_0\le e^{r_0}\cosh(t_n+b)/c_n$, and the right side tends
+to $e^{r_0+b-\ell_p}$. An atom $\log[\cdot,\phi^{-1}v]+\ell_p$ of the limit with delay at most $b$ has
+$[\phi o,v]\le e^{b-\ell_p}$, so $v_0\le e^{r_0+b-\ell_p}$. Take a non-integer $M>e^{r_0+b-\ell_p}+1$. For large $n$,
+Proposition~\ref{prop:bijection} and (H2) show that the relevant atoms on both sides are indexed by the finite set
+$S\cap\cV_{\le M}$ through $\kappa_{q_n}$. So $\int g\,d(\iota_{t_n}\Phi_n)\to\int g\,d\xi$, where
+$\xi=\sum_{w\in W}\delta_{\log[\cdot,w]+\ell_p}$, which lies in $\cM$ because $W$ has finitely many elements below each
+bound on $w_0$. The two convergences hold on the same event, so they hold jointly.
+
+\emph{Part (3).} The properties of the cells hold for every outcome with $S$ infinite, by
+Lemma~\ref{lem:limitcells} applied to $S$ and moved by $\phi^{-1}$. For invariance, let $h\in G$. The law of
+$\Vor(\Phi_\lambda)$ is invariant under $h$ by Theorem~\ref{thm:main}(1). The map $\Xi\mapsto h\Xi$ is continuous for
+the vague topology, since $\int g\,d(h\Xi)=\int g\circ h\,d\Xi$ and $g\circ h$ is continuous with compact support. By
+the continuous mapping theorem, $h\Vor(W)$ has the law of $\Vor(W)$.
+\end{proof}
+
+\section{Four cells at a point}\label{sec:four}
+
+\begin{proposition}\label{prop:four}
+Let $S\subset\cV$, and let $0<D<(\log2)/2$.
+\begin{enumerate}
+\item If $b_1,b_2,b_3,b_4\in S$, then in $B(o,D)$ the cells of $\Vor(S)$ are the four closed sectors
+$\{\hat X_1\ge|\hat X_2|\}$, $\{-\hat X_1\ge|\hat X_2|\}$, $\{\hat X_2\ge|\hat X_1|\}$, $\{-\hat X_2\ge|\hat X_1|\}$
+of $b_1,b_2,b_3,b_4$. So $o$ lies in four distinct cells.
+\item If exactly one $b_j$ lies in $S$, then $B(o,D)$ lies in the interior of the cell of $b_j$, and $o$ lies in no
+other cell.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On $B(o,D)$, Lemma~\ref{lem:bounds} gives $[X,b_j]\le e^D<2e^{-D}\le[X,w]$ for every $w\in\cV$ with $w_0\ge2$, that is, for
+every $w\in\cV$ other than $b_1,\dots,b_4$. So only the retained $b_j$ compete there. By~\eqref{eq:affine},
+$[X,b_j]/X_0$ equals $1-\hat X_1$, $1+\hat X_1$, $1-\hat X_2$, $1+\hat X_2$ for $j=1,2,3,4$. If all four are retained, the cell of
+$b_1$ in $B(o,D)$ is $\{1-\hat X_1\le1\pm\hat X_1,\ 1-\hat X_1\le1\pm\hat X_2\}=\{\hat X_1\ge|\hat X_2|\}$, and similarly
+for the others. These four sectors have vertex $o$ and nonempty interiors, so they are distinct. If only $b_j$ is
+retained, its score is the smallest on all of $B(o,D)$, strictly.
+\end{proof}
+
+For the intensity statement we need the tiling by ideal squares. Let $\Gamma_\infty$ be the subgroup of $G$ generated by
+the four maps $\rho_{\sigma,\tau}$ of Section~\ref{sec:tiling}. By~\eqref{eq:refl} with $s=1$, these are the reflections in
+the four side lines $\{\sigma\hat X_1+\tau\hat X_2=1\}$ of $Q_\infty$. Let $\bar Q_\infty=\{X\in\HH^2:|\hat
+X_1|+|\hat X_2|\le1\}$. Adjacent sides of $Q_\infty$ meet only at infinity, and opposite sides are disjoint. The
+group $\Gamma_\infty$ is discrete: each $\rho_{\sigma,\tau}$ is an integer matrix, so $\Gamma_\infty$ lies in the
+discrete set of integer $3\times3$ matrices. We use the following classical fact, the theorem of Poincar\'e for a
+polygon of finite area all of whose vertices are at infinity, applied to the reflections in its sides;
+see~\cite[\S9.8]{Bea83} and Maskit~\cite{Mas71}.
+
+\begin{lemma}\label{lem:idealtiling}
+The group $\Gamma_\infty$ is discrete, and the sets $\gamma\bar Q_\infty$, $\gamma\in\Gamma_\infty$, are pairwise
+distinct, cover $\HH^2$ and have pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+In Construction~\ref{con:coupling}, $\phi=\mathsf B_{Z^{(1)}}k$, so $\phi^{-1}$ maps $Z^{(1)}$ to $k^{-1}o=o$. So $d(o,\phi^{-1}o)=d(\phi^{-1}Z^{(1)},\phi^{-1}o)=d(Z^{(1)},o)$. Consider the event that
+$b_1,\dots,b_4\in S$ and $d(Z^{(1)},o)\le1$. Its probability is
+$p^4\area(\bar B(o,1)\cap Q_\infty)/(2\pi)$, which is positive because $o$ lies in the open set $Q_\infty$. On this
+event, by Proposition~\ref{prop:four}(1), the point $\phi^{-1}o\in\bar B(o,1)$ lies in four distinct cells of
+$\Vor(W)=\phi^{-1}\Vor(S)$.
+
+This event is an event about the point measure $\Xi$ of the diagram. Let $\Xi^{(4)}$ be the measure on $\cF^4$ that
+counts ordered quadruples of distinct atoms of $\Xi$, and let $\mathcal A$ be the set of $(C_1,\dots,C_4)\in\cF^4$ with
+$C_1\cap\dots\cap C_4\cap\bar B(o,1)\ne\emptyset$. By condition (U), $\mathcal A$ is closed: if $x_n$ lies in all four
+sets of the $n$-th quadruple and in $\bar B(o,1)$, a subsequence converges to a point of all four limits. So
+$\{\Xi^{(4)}(\mathcal A)>0\}$ is measurable, and it is the event in Theorem~\ref{thm:main}(4). For the IPVT,
+$\Vor(\Pi)$, four distinct atoms are the cells of four distinct points of $\Pi$, so this event has probability zero by
+Lemma~\ref{lem:ipvt4}. For $\Vor(W)$ it has positive probability.
+
+\emph{The value of the bound.} Use polar coordinates $(r,\varphi)$ about $o$, with area element $\sinh r\,dr\,d\varphi$. The
+group of order $8$ in the proof of Lemma~\ref{lem:square} preserves $Q_\infty$, so $\area(\bar B(o,1)\cap Q_\infty)$ is $8$ times the
+area in the sector $0\le\varphi\le\pi/4$, where $\varphi$ is measured from the direction of the Klein point $(1/2,1/2)$.
+The Klein radius of a point is $\tanh r$, and the side line $\{\hat X_1+\hat X_2=1\}$ is at Klein distance $1/\sqrt2$
+from $0$ in the direction $\varphi=0$. So the ray at angle $\varphi<\pi/4$ meets it where $\tanh r=1/(\sqrt2\cos\varphi)$,
+that is, where $\cosh r=\sqrt2\cos\varphi/\sqrt{\cos2\varphi}$. This happens at $r\le1$ exactly when $\varphi\le\varphi_0$,
+with $\cos\varphi_0=\coth(1)/\sqrt2$. Integrating $\sinh r$ in $r$, and using
+$\int\sqrt2\cos\varphi\,d\varphi/\sqrt{1-2\sin^2\varphi}=\arcsin(\sqrt2\sin\varphi)$, we get
+\[
+\area(\bar B(o,1)\cap Q_\infty)=8\Bigl(\arcsin\sqrt{2-\coth^21}-\varphi_0+\bigl(\tfrac\pi4-\varphi_0\bigr)(\cosh1-1)\Bigr)
+=3.1389\ldots,
+\]
+and dividing by $2\pi$ gives $0.4995\ldots$.
+
+\emph{The process $\Psi$.} Let $\Psi=\{\phi^{-1}\gamma o:\gamma\in\Gamma_\infty,\ \gamma b_1,\dots,\gamma b_4\in S\}$.
+Each $\gamma\in\Gamma_\infty$ is an integer matrix in $G$ and maps $\cV$ onto itself (proof of Lemma~\ref{lem:pyth}). By
+Proposition~\ref{prop:four}(1) applied to $\gamma^{-1}S\ni b_1,\dots,b_4$, the point $o$ lies in four distinct cells of
+$\Vor(\gamma^{-1}S)$. The map $\gamma$ takes the cell of $v$ in $\Vor(\gamma^{-1}S)$ to the cell of $\gamma v$ in
+$\Vor(S)$, since $[\gamma X,\gamma v]=[X,v]$. So $\gamma o$ lies in four distinct cells of $\Vor(S)$, and
+$\phi^{-1}\gamma o$ lies in four distinct cells of $\Vor(W)$. The point $\gamma o$ is interior to $\gamma\bar Q_\infty$, so by
+Lemma~\ref{lem:idealtiling} distinct $\gamma$ give distinct points. Since $S$ is independent of $\phi$, and
+$\gamma b_1,\dots,\gamma b_4$ are four distinct elements of $\cV$,
+\[
+\E\,\#(\Psi\cap B)=p^4\sum_{\gamma\in\Gamma_\infty}\Pp(\phi^{-1}\gamma o\in B).
+\]
+By the definition of $m_G$, $\phi$ has law $m_G|_{G_\infty}/(2\pi)$, where $G_\infty=\{\psi:\psi o\in Q_\infty\}$. As in the
+proof of Lemma~\ref{lem:process}, the substitution $\psi=\gamma\psi'$ and Lemma~\ref{lem:idealtiling} (the sets
+$\gamma^{-1}G_\infty$ cover $G$ up to the $m_G$-null set of $\psi$ with $\psi o$ on the boundary of a tile) give
+$\sum_\gamma\Pp(\phi^{-1}\gamma o\in B)=(2\pi)^{-1}\int_G\mathbf 1_B(\psi^{-1}o)\,dm_G(\psi)=\area(B)/(2\pi)$, the last
+step by the invariance of $m_G$ under $\psi\mapsto\psi^{-1}$ (Lemma~\ref{lem:haar}). In particular $\Psi$ has finitely
+many points in each bounded set almost surely, so it is a point process.
+\end{proof}
+
+\begin{remark}\label{rem:nontrivial}
+The diagram $\Vor(W)$ is random in two ways. The placement $\phi$ is random. For $0<p<1$, the thinning is random as
+well. The set $S$ is independent of $\phi$, and $\phi^{-1}$ carries $\Vor(S)$ to $\Vor(W)$, so it suffices to look at
+$o$ in $\Vor(S)$. The point $o$ lies in the four cells of $b_1,\dots,b_4$ exactly when $b_1,\dots,b_4\in S$, which has
+probability $p^4$, by Proposition~\ref{prop:four}(1). It lies in the interior of a single cell with probability at
+least $4p(1-p)^3$, by Proposition~\ref{prop:four}(2). The probability that $o$ lies in some four distinct cells is
+strictly larger than $p^4$ when $0<p<1$. Indeed, the elements of $\cV$ with first coordinate less than $5$ are
+$b_1,\dots,b_4$, and the eight vectors $(5,\pm3,\pm4)$, $(5,\pm4,\pm3)$ have first coordinate $5$. Suppose that no
+$b_j$ lies in $S$ and that the four vectors $(5,\pm3,\pm4)$ lie in $S$; this has probability $(1-p)^4p^4$. Then these
+four vectors attain the least value $5$ of $[o,w]=w_0$ over $w\in S$, and $o$ lies in their four cells, which are
+distinct by Lemma~\ref{lem:limitcells}(4). For $p=1$ the set $S$ is all of $\cV$,
+and the only randomness is the placement. D'Achille and Khezeli call the IPVT of $\R^d$, which has a single cell,
+trivial~\cite[Section~2.2]{DK26}. The diagram $\Vor(W)$ has infinitely many cells, each with nonempty interior.
+\end{remark}
+
+\section{General position}\label{sec:gp}
+
+For $\lambda\in(0,p/\pi]$ put $\delta=\delta_q=1/q$ with $q=q(\lambda)$. Given $\Phi_\lambda$, move each point $Y$ to a
+point $\tilde Y$ chosen with law $\area|_{\bar B(Y,\delta)}/\area(\bar B(o,\delta))$, independently for different
+points. Let $\tilde\Phi_\lambda=\{\tilde Y:Y\in\Phi_\lambda\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gp}]
+\emph{Invariance and intensity.} An isometry $h$ maps the uniform law on $\bar B(Y,\delta)$ to the uniform law on
+$\bar B(hY,\delta)$. So $h\tilde\Phi_\lambda$ is obtained from $h\Phi_\lambda$ by the same rule, and its law is that of
+$\tilde\Phi_\lambda$ by Theorem~\ref{thm:main}(1). For a Borel set $B$, by Theorem~\ref{thm:main}(1) and Fubini's theorem,
+\[
+\E\,\#(\tilde\Phi_\lambda\cap B)=\lambda\int\frac{\area(B\cap\bar B(y,\delta))}{\area(\bar B(o,\delta))}\,d\area(y)
+=\lambda\area(B).
+\]
+
+\emph{Separation.} Distinct points of $\Phi_\lambda$ are at distance at least $2a_q$, so their displaced points are at
+distance at least $2a_q-2\delta>0$; indeed $2a_q\ge2a_6=\operatorname{arccosh}3>1>2\delta$. So
+$\tilde\Phi_\lambda$ is simple and locally finite.
+
+\emph{General position.} Condition on $\Phi_\lambda$ and fix four distinct points $Y_1,\dots,Y_4$ of it. Their
+displaced points are independent and have densities. The displaced points $\tilde Y_1,\tilde Y_2,\tilde Y_3$ are
+distinct. The points at equal distance from $\tilde Y_1$ and $\tilde Y_i$ form the perpendicular bisector, a geodesic.
+The bisectors for $i=2$ and $i=3$ are different, since the reflection in a common bisector would map $\tilde Y_1$ to both
+$\tilde Y_2$ and $\tilde Y_3$. So at most one point $X$ is at equal distance from the three, and then $\tilde Y_4$
+would have to lie on the circle about $X$ through $\tilde Y_1$. A circle has zero area, so by Fubini's theorem this has
+probability zero. A countable union over quadruples shows that almost surely no point of $\HH^2$ is at the same
+distance from four points of $\tilde\Phi_\lambda$. A point in four cells would be such a point.
+
+\emph{Convergence.} Extend Construction~\ref{con:coupling} by displacing, for each $n$ and each $u\in S_n$, the point
+$c_{q_n}u$ to a point $P_u$ uniform in $\bar B(c_{q_n}u,\delta_{q_n})$, independently given the rest. Then
+$\phi_n^{-1}\{P_u:u\in S_n\}$ has the law of $\tilde\Phi_{\lambda_n}$, since $\phi_n^{-1}$ maps
+$\bar B(c_{q_n}u,\delta)$ to $\bar B(\phi_n^{-1}c_{q_n}u,\delta)$ and preserves area. Put
+$\sigma^n_u(X)=\cosh d(X,P_u)/c_{q_n}$. The Voronoi cells of the displaced points are the sets $C^n_u$ of
+Proposition~\ref{prop:deterministic}, since $\sigma^n_u$ is an increasing function of the distance. Since
+$|d(X,P_u)-d(X,c_{q_n}u)|\le\delta_{q_n}$ and $|\log\cosh x-\log\cosh y|\le|x-y|$ for $x,y\ge0$, we have
+$e^{-\delta_{q_n}}[X,u]\le\sigma^n_u(X)\le e^{\delta_{q_n}}[X,u]$. This gives (H1), as $\delta_{q_n}\le1$, and together
+with $\kappa_{q_n}(v)\to v$ it gives (H3). Condition (H2) concerns only $S_n$ and was proved above. So
+Proposition~\ref{prop:deterministic} gives the convergence of the diagrams to $\Vor(W)$. For the shifted nuclei, each
+atom $d(\cdot,\phi_n^{-1}P_u)-t_n$ differs from the undisplaced atom by at most $\delta_{q_n}$ everywhere. The proof
+for $\Phi_n$, with $M$ enlarged by the factor $e$, gives the same limit $\xi$.
+\end{proof}
+
+\section{Correlations at distance \texorpdfstring{$2\log(1/\lambda)$}{2 log(1/lambda)}}\label{sec:corr}
+
+We compare the construction with the correlation criterion of~\cite{Shm26}. A simple point process $\Upsilon$ has a
+two-point correlation function $\rho_2$ if $\E\sum_{x\ne y\in\Upsilon}f(x,y)=\iint f\rho_2\,d\area\,d\area$ for every
+nonnegative Borel function $f$ on $\HH^2\times\HH^2$. Theorem~1.1 of~\cite{Shm26} assumes that the $k$-point correlation functions $\rho_k$ exist, with $\rho_1\equiv\lambda$,
+and that
+\begin{enumerate}
+\item[(A)] $\rho_k\le C^k\lambda^k$ for all $k$ and $\lambda$, for some constant $C$, and
+\item[(B)] for every $k\ge2$, $b\in\R$ and $L>0$, $\sup|\rho_k(x_1,\dots,x_k)/\lambda^k-1|\to0$ as $\lambda\to0$, the
+supremum over $x_i\in B(o,t(\lambda)+b)$ with $d(x_i,x_j)\ge2t(\lambda)-L$ for $i\ne j$,
+\end{enumerate}
+and concludes that the limit is the IPVT. Put
+\[
+L_p=\log\frac{\pi^2}{8p^2}>0.
+\]
+By Theorem~\ref{thm:main}(1) and $t(\lambda)=\log(1/\lambda)-\log\pi+o(1)$, we have $2a_{q(\lambda)}=2t(\lambda)-L_p+o(1)$.
+
+\begin{proposition}\label{prop:corr}
+\begin{enumerate}
+\item $\Phi_\lambda$ has no two-point correlation function.
+\item $\tilde\Phi_\lambda$ has a two-point correlation function $\rho_2$. It vanishes almost everywhere on
+$\{d(x,y)<2a_q-2\delta_q\}$, and on a set of positive measure in $\{2a_q-2\delta_q\le d(x,y)\le2a_q+2\delta_q\}$ it
+is at least $(\pi p/8+o(1))\lambda$ as $\lambda\to0$.
+\item Condition (A) fails for $\tilde\Phi_\lambda$ for every $C$, and condition (B) fails for $k=2$, $b=0$ and every
+$L>L_p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The distances between corners of the tiling form a countable set $\Delta$, and the random isometry preserves them.
+So every pair of distinct points of $\Phi_\lambda$ lies in $E=\{(x,y):d(x,y)\in\Delta\}$. For fixed $x$ the section of $E$
+is a countable union of circles, so $E$ has $\area\otimes\area$-measure zero. Let $N=\#(\Phi_\lambda\cap B_r)$ with
+$\lambda\area(B_r)>1$. Then $\E\sum_{x\ne y\in\Phi_\lambda}\mathbf 1_{E\cap(B_r\times B_r)}(x,y)=\E N(N-1)\ge(\E N)^2-\E
+N>0$, while the integral of any function over $E$ vanishes. So no two-point correlation function exists.
+
+(2) Let
+\[
+u_\delta(x,Y)=\frac{\mathbf 1\{d(x,Y)\le\delta\}}{\area(\bar B(o,\delta))},\qquad
+\rho_2(x,y)=\E\sum_{Y\ne Y'\in\Phi_\lambda}u_\delta(x,Y)u_\delta(y,Y').
+\]
+By the conditional independence of the
+displacements and Tonelli's theorem, $\rho_2$ is a two-point correlation function of $\tilde\Phi_\lambda$. If
+$u_\delta(x,Y)u_\delta(y,Y')>0$ for distinct $Y,Y'$, then $d(x,y)\ge d(Y,Y')-2\delta\ge2a_q-2\delta$. So $\rho_2=0$ on
+$\{d(x,y)<2a_q-2\delta\}$.
+
+For the lower bound let $I=[2a_q-2\delta,2a_q+2\delta]$ and let $B$ have finite positive area. Every corner has $q$
+neighbours at distance exactly $2a_q$, the other ends of its $q$ sides, and their displaced points are at distance in
+$I$ from its displaced point. Given the placement, the corners are kept independently with probability $p_\lambda$,
+independently of the displacements. So the expected number of ordered pairs $(Y,Y')$ of points of $\Phi_\lambda$ such that
+$\tilde Y\in B$ and $Y'$ is a neighbour of $Y$ in the tiling equals $qp_\lambda\,\E\,\#(\tilde\Phi_\lambda\cap B)$. Hence
+\[
+\int_B\int\rho_2(x,y)\mathbf 1_I(d(x,y))\,d\area(y)\,d\area(x)\ge qp_\lambda\,\E\,\#(\tilde\Phi_\lambda\cap
+B)=qp_\lambda\lambda\area(B).
+\]
+The domain of integration has measure
+\[
+\area(B)\bigl(F(2a_q+2\delta)-F(2a_q-2\delta)\bigr)=4\pi\area(B)\sinh(2a_q)\sinh(2\delta).
+\]
+So $\rho_2\ge qp_\lambda\lambda/(4\pi\sinh(2a_q)\sinh(2\delta))$ on a set of positive measure. As $\lambda\to0$,
+$\sinh(2a_q)\le c_q^2\sim q^2/\pi^2$, $\sinh(2/q)\sim2/q$ and $p_\lambda\to p$, so this bound is at least
+$(\pi p/8+o(1))\lambda$.
+
+(3) By (2), $\rho_2/\lambda^2\ge(\pi p/8+o(1))/\lambda$ on a set of positive measure, so (A) fails. Let $L>L_p$. Since
+$2a_q-2\delta-(2t-L)\to L-L_p>0$ and $2a_q-2t\to-L_p<0$, for small $\lambda$ there is $\varrho<t$ with $2t-L<2\varrho<
+2a_q-2\delta$. Two points at distance $\varrho$ from $o$ in opposite directions are at distance $2\varrho$, and a
+neighbourhood of this pair in $B(o,t)^2$ has positive measure and consists of pairs at distances in $[2t-L,
+2a_q-2\delta)$. There $\rho_2=0$ almost everywhere, so $|\rho_2/\lambda^2-1|=1$, and the supremum in (B) does not
+tend to $0$.
+\end{proof}
+
+For families satisfying (A), \cite[Section~5]{Shm26} identifies a relative discrepancy of some $\rho_k$ that does not
+vanish at distances $2\log(1/\lambda)+O(1)$ as necessary for a different limit. The construction has such a
+discrepancy: for $\tilde\Phi_\lambda$, $\rho_2/\lambda^2-1=-1$ almost everywhere at distances below
+$2a_q-2\delta_q$, a range that contains $[2t-L,2a_q-2\delta_q)$ for every $L>L_p$ once $\lambda$ is small
+(Proposition~\ref{prop:corr}). It fails (A), however, so it lies outside the
+class of inputs considered there, and~\cite{Shm26} makes no prediction for it.
+
+\begin{remark}\label{rem:hardcore}
+Question~5.3 of~\cite{Shm26} asks for isometry-invariant processes of intensity of order $\lambda$ with exclusion
+distance $2t-L$, whose shifted nuclei converge to a hard-core process with the constraint
+$s_i+s_j+2\log|\sin((\theta_i-\theta_j)/2)|\ge-L$ on the directions $\theta_i$ and delays $s_i$, and whose diagram differs
+from the IPVT. Fix $L>L_p$. Since $2a_q-2\delta_q-(2t-L)\to L-L_p>0$, for all small $\lambda$ any two points of
+$\Phi_\lambda$, and any two points of $\tilde\Phi_\lambda$, are at distance at least $2t-L$; both processes have
+intensity $\lambda$. Their shifted nuclei converge to atoms with delays $s_w=\log w_0+\log(4p/\pi)$, $w\in W$. For
+distinct $w,w'\in W$ with directions at angle $\theta$, \eqref{eq:nullform} gives $[w,w']=2w_0w'_0\sin^2(\theta/2)$,
+and $[w,w']\ge1$ by~\eqref{eq:oneinf}, since $\phi$ preserves the form. This is
+\[
+s_w+s_{w'}+2\log|\sin(\theta/2)|\ge2\log(4p/\pi)-\log2=-L_p>-L .
+\]
+Equality with $-L_p$ holds for adjacent sites, for example for $\phi^{-1}b_1$ and $\phi^{-1}b_3$ when both are kept,
+since $[b_1,b_3]=1$. So the limit nuclei satisfy the constraint of that question, and the diagram differs from the IPVT
+by Theorem~\ref{thm:main}(4). Thus, for every $L>L_p$, the processes answer that question in the affirmative, with a
+limit that is a thinned lattice orbit. Since $L_p\ge\log(\pi^2/8)=0.2100\ldots$ for every $p\in(0,1]$, this covers
+only $L>\log(\pi^2/8)$; for $L\le\log(\pi^2/8)$ the question is not answered here.
+\end{remark}
+
+\section*{Data availability}
+No data were generated or analysed for this paper. The \LaTeX{} source is available at
+\url{https://github.com/yspennstate/ideal-voronoi-limit-of-a-non-poisson-process}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. In November 2026 a Codex
+agent (OpenAI), working on a list of open problems, proposed the construction of Theorems~\ref{thm:main}
+and~\ref{thm:gp} with outlines of the proofs. Claude Opus~5.5 agents (Anthropic), in separate sessions, checked
+the construction independently, completed the proofs (among them Lemma~\ref{lem:sep}), computed the constant in
+Theorem~\ref{thm:main}(4), extended the comparison in Section~\ref{sec:corr}, wrote the paper and refereed it; every
+statement taken from the agents was treated as unverified until checked. The question is due to D'Achille and
+Khezeli~\cite{DK26}. The ideal Poisson--Voronoi tessellation it concerns was conjectured by Budzinski, Curien and
+Petri~\cite{BCP25} and constructed by D'Achille, Curien, Enriquez, Lyons and \"Unel~\cite{DCE26}; the correlation
+criterion used for comparison is from~\cite{Shm26}.
+The author chose the line of problems and directed the work,
+and is responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
+dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+\endhead
+$\HH^2$, $d$, $o$ & hyperbolic plane in the hyperboloid model, its distance, the origin $(1,0,0)$\\
+$[X,Y]$, $\bar X$ & Lorentz form $X_0Y_0-X_1Y_1-X_2Y_2$, spatial part $(X_1,X_2)$\\
+$\hat X$ & Klein coordinates $\bar X/X_0$\\
+$B(X,r)$, $\bar B(X,r)$, $B_r$ & open ball, closed ball, closed ball $\bar B(o,r)$\\
+$\area$, $F(r)$ & hyperbolic area, $F(r)=2\pi(\cosh r-1)$\\
+$G$, $K$ & isometry group of $\HH^2$ acting linearly, stabilizer of $o$\\
+$\mathsf B_Z$, $m_G$, $m_K$ & boost taking $o$ to $Z$, Haar measure of $G$ (Lemma~\ref{lem:haar}), Haar probability of $K$\\
+$\Nplus$, $e$ & future null vectors, direction $\bar w/w_0$ of $w\in\Nplus$\\
+$\beta_e$ & Busemann function of direction $e$, normalized at $o$\\
+$\cV$ & primitive Pythagorean vectors (primitive future null integer vectors)\\
+$b_1,\dots,b_4$ & $(1,1,0)$, $(1,-1,0)$, $(1,0,1)$, $(1,0,-1)$\\
+$C_w$, $C^\circ_v$ & cell and strict cell of an ideal Voronoi diagram\\
+$\Vor$ & Voronoi diagram, as a point measure on $\cF$\\
+$\cF$ & nonempty closed subsets of $\HH^2$ with the Fell topology\\
+(U), (L) & upper and lower conditions for Fell convergence\\
+$\Lip^1$, $\Lip^1_0$, $\bS$, $\cM$ & $1$-Lipschitz functions, those vanishing at $o$, $\Lip^1_0\times[-\infty,\infty)$, Radon measures on $\bS$\\
+$\iota_s$, $t(\lambda)$ & shift map $x\mapsto d(x,\cdot)-s$, the shift $\inf\{r:\lambda F(r)\ge1\}$\\
+$\Pi$, $\mu$, $\kappa_0$ & Poisson process on $\bS$ whose diagram is the IPVT, the measure with $\Pi$ of intensity $\kappa_0\mu$\\
+$\nu_0$ & limit law of the directions in~\cite[Theorem~1.2]{DK26}, here uniform\\
+$q$ & even integer $\ge6$; $q$ squares meet at each corner\\
+$c_q$, $R_q$, $s_q$, $a_q$ & $\cot(\pi/q)$, centre-to-corner distance, $\tanh R_q$, half the side length\\
+$Q_q$, $A_q$, $P_j$ & base square, its area $2\pi-8\pi/q$, its corners\\
+$Q_\infty$ & open ideal square $\{|\hat X_1|+|\hat X_2|<1\}$, of area $2\pi$\\
+$\bar Q_\infty$, $\Gamma_\infty$ & closed ideal square in $\HH^2$, group generated by the $\rho_{\sigma,\tau}$ (Lemma~\ref{lem:idealtiling})\\
+$\Psi$ & points $\phi^{-1}\gamma o$ lying in four cells (Theorem~\ref{thm:main}(4))\\
+$\varphi$, $\varphi_0$ & polar angle and its critical value in the area computation of Section~\ref{sec:four}\\
+$\Gamma_q$, $\cP_q$ & reflection group of $Q_q$, set of corners of the tiling\\
+$\cV_q$, $b^{(q)}_j$ & rescaled corners $c_q^{-1}\cP_q$, rescaled corners of $Q_q$\\
+$\rho^{(s)}_{\sigma,\tau}$, $\rho_{\sigma,\tau}$ & side reflections~\eqref{eq:refl}, and their integer limits at $s=1$\\
+$v_q(i)$, $v_\infty(i)$ & rescaled corner and Pythagorean vector described by the pair with index $i$\\
+$i_q(v)$, $i_\infty(v)$, $\kappa_q(v)$ & least describing indices, and the rescaled corner $v_q(i_\infty(v))$ matched to $v\in\cV$\\
+$\cV_{\le M}$, $\cV_{q,\le M}$ & elements with first coordinate at most $M$\\
+$\nu_q$ & intensity $2/(\pi(q-4))$ of the corners\\
+$p$, $q(\lambda)$, $p_\lambda$ & limiting retention probability, and the choices of Lemma~\ref{lem:schedule}\\
+$Z$, $k$, $\phi$, $\varepsilon_P$ & random point of $Q_q$, random element of $K$, placement $\mathsf B_Zk$, retention variables\\
+$\Phi_\lambda$, $\tilde\Phi_\lambda$ & the point process of Definition~\ref{def:process}, and its displaced version\\
+$\delta_q$ & displacement radius $1/q$\\
+$Z^{(j)}$, $\eta_i$, $S_n$, $S$, $W$ & ingredients of Construction~\ref{con:coupling}\\
+$\sigma^n_u$, $C^n_u$, $\Xi_n$, $\Xi$ & scores, cells and diagrams in Proposition~\ref{prop:deterministic}\\
+$\ell_p$ & $\log(4p/\pi)$, the limiting delay shift\\
+$L_p$ & $\log(\pi^2/(8p^2))$, so that $2a_q=2t(\lambda)-L_p+o(1)$\\
+$\rho_k$, (A), (B) & correlation functions and the conditions of~\cite[Theorem~1.1]{Shm26}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{Bea83} A.~F.~Beardon, \emph{The Geometry of Discrete Groups}, Graduate Texts in Mathematics \textbf{91},
+Springer, New York, 1983.
+\bibitem{BCP25} T.~Budzinski, N.~Curien and B.~Petri, \emph{On Cheeger constants of hyperbolic surfaces}, Invent.
+Math. \textbf{242} (2025), no.~2, 511--530 (as cited in~\cite{DK26}).
+\bibitem{BGZL} A.~I.~Bufetov, D.~Garc\'{\i}a-Zelada and Z.~Lin, \emph{Fluctuations of the process of moduli for the
+Ginibre and hyperbolic ensembles}, J. Math. Phys. Anal. Geom. \textbf{19} (2023), no.~1, 74--106,
+\url{https://doi.org/10.15407/mag19.01.074}; preprint 2022, \arxiv{2202.11687} (as cited in~\cite{Shm26}; cited as
+[BGZL22] in~\cite{DK26}).
+\bibitem{DCE26} M.~D'Achille, N.~Curien, N.~Enriquez, R.~Lyons and M.~\"Unel, \emph{Ideal Poisson--Voronoi
+tessellations on hyperbolic spaces}, Ann. Probab. \textbf{54} (2026), no.~2, 846--891, \arxiv{2303.16831} (as cited
+in~\cite{DK26}).
+\bibitem{DK26} M.~D'Achille and A.~Khezeli, \emph{Convergence towards ideal Poisson--Voronoi tessellations with a focus
+on Diestel--Leader graphs}, preprint, 2026, \arxiv{2606.30517v2}.
+\bibitem{FMW23} M.~Fr\k{a}czyk, S.~Mellick and A.~Wilkens, \emph{Poisson--Voronoi tessellations and fixed price in higher
+rank}, preprint, 2023, \arxiv{2307.01194}, to appear in Ann. of Math. (as cited in~\cite{DK26}).
+\bibitem{SW08} R.~Schneider and W.~Weil, \emph{Stochastic and integral geometry}, Probability and its Applications,
+Springer, Berlin, 2008 (as cited in~\cite{DK26}).
+\bibitem{Lut23} C.~O.~R.~Lutz, \emph{Canonical tessellations of decorated hyperbolic surfaces}, Geom. Dedicata
+\textbf{217} (2023), Paper No.~14, \url{https://doi.org/10.1007/s10711-022-00746-y}, \arxiv{2206.13461}.
+\bibitem{Mas71} B.~Maskit, \emph{On Poincar\'e's theorem for fundamental polygons}, Adv. Math. \textbf{7} (1971),
+219--230, \url{https://doi.org/10.1016/S0001-8708(71)80003-8}.
+\bibitem{Shm26} Y.~Shmalo, \emph{Low-intensity Voronoi limits of correlated point processes in the hyperbolic plane},
+Zenodo, November 2026, \url{https://doi.org/10.5281/zenodo.24238909}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
