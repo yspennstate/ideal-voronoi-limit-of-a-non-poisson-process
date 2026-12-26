@@ -16,7 +16,7 @@ tessellation. Small random displacements put the input in general position and k
 
 ## Files
 
-- `main.tex`, `main.pdf`: the paper.
+- `main.tex`, [`main.pdf`](main.pdf): the paper.
 
 ## License
 
